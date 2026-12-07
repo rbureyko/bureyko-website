@@ -541,6 +541,7 @@ ${SHARE_SCRIPT}
     title: "Mortgage-Ready Scorecard",
     exactTitle: "Am I Mortgage-Ready? Free 2-Minute Scorecard | Break Up With Renting",
     description: "8 quick questions for Calgarians in their 20s and 30s. See your score straight away, no sign-up needed.",
+    ogImage: "buwr/og-scorecard.png",
     body: ({ u }) => `
 <section class="band-tight buwr-tool">
   <div class="wrap">
