@@ -11,18 +11,18 @@
     "title": "Every lender looks at four things.",
     "text": "We'll walk you through each one, then show you your real number."
   },
-  "_foundingCrew_note": "The honest deadline. cap and joinBy are confirmed (Dec 2). nextGroup stays null until the late-August date is confirmed; then e.g. \"late August 2027\". Set full to true once 50 people have joined: the deadline line swaps to fullMessage (wording to confirm).",
+  "_foundingCrew_note": "The honest deadline. cap and joinBy confirmed Dec 2; next group start (\"on October 4, 2027\", written as it reads after \"The next group starts\") confirmed Dec 7. People can keep joining after the 50th sign-up, so full stays false; if it's ever switched on, the line swaps to fullMessage.",
   "foundingCrew": {
     "cap": 50,
     "joinBy": "2027-02-24",
     "joinByLabel": "February 24",
-    "nextGroup": null,
+    "nextGroup": "on October 4, 2027",
     "full": false,
     "fullMessage": "The Founding Crew is full. Sign up below and we'll let you know when the next group starts."
   },
-  "_promises_note": "Shown on the public page only once approved is true (Robin's OK plus a Mortgage Architects compliance check). Preview builds always show them.",
+  "_promises_note": "Approved by Robin and Mortgage Architects compliance (Dec 7, 2026). Set approved to false to hide them.",
   "promises": {
-    "approved": false,
+    "approved": true,
     "title": "Our three promises",
     "items": [
       {
@@ -41,7 +41,7 @@
   },
   "_proofStories_note": "Real stories only, with the person's written OK. While this list is empty the section stays hidden. Each story: name, detail (e.g. \"Bought at 26\"), quote, and optionally photo (a file in src/assets/buwr/).",
   "proofStories": [],
-  "_sessions_note": "The four sessions, one for each thing every lender looks at. Session names are drafts until Sherri and Robin confirm them.",
+  "_sessions_note": "The four sessions, one for each thing every lender looks at. Names confirmed Dec 7, 2026.",
   "sessions": [
     {
       "number": 1,

@@ -186,7 +186,7 @@ const PREVIEW_BUILD = process.argv.includes("--preview");
 const crewLine = (withNextGroup) => {
   const f = BUWR.foundingCrew;
   if (f.full) return f.fullMessage;
-  return `The Founding Crew is capped at ${f.cap}. Join before ${f.joinByLabel} to graduate with them in June.` + (withNextGroup && f.nextGroup ? ` The next group starts in ${f.nextGroup}.` : "");
+  return `The Founding Crew is capped at ${f.cap}. Join before ${f.joinByLabel} to graduate with them in June.` + (withNextGroup && f.nextGroup ? ` The next group starts ${f.nextGroup}.` : "");
 };
 const SHARE_URL = "https://www.breakupwithrenting.ca/scorecard";
 const SHARE_TEXT = "Took this 2-minute mortgage-ready quiz. See what you get: " + SHARE_URL;
