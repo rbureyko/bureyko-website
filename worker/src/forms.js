@@ -37,13 +37,14 @@ export const SITE_FORMS = {
   crew: {
     title: "Break Up With Renting: Founding Crew",
     heading: "Break Up With Renting: Founding Crew",
-    intro: "A free 6-month program to help you go from renting to owning, one small step at a time. It kicks off in January 2027 with the Credit Glow-Up, and you graduate in June with a pre-approval that shows your real numbers. Only 50 founding spots, and you're one of the first, so tell us what works and what doesn't.",
+    intro: "A free 6-month program for Calgarians in their 20s and 30s, to help you go from renting to owning, one small step at a time. It kicks off in January 2027 with the Credit Glow-Up, and you graduate in June with a pre-approval that shows your real numbers. Only 50 founding spots, and you're one of the first, so tell us what works and what doesn't.",
     button: "I'm in",
     fields: [
       { id: "name", type: "name", label: "Name", required: true },
       { id: "phone", type: "phone", label: "Mobile phone number", required: true },
       { id: "email", type: "email", label: "Email address", required: true },
       { id: "instagram", type: "text", label: "Instagram handle", required: false },
+      { id: "joiningWith", type: "text", label: "Is anyone joining with you? (partner, roommate, sibling, friend)", placeholder: "Their name", required: false },
       { id: "buyWhen", type: "radio", label: "When do you think you might want to buy?", required: true, options: ["Within a year", "1-2 years", "3+ years", "No idea yet"] },
       { id: "credit", type: "radio", label: "How do you feel about your credit right now?", required: true, options: ["Pretty good", "Not sure", "Needs work", "I don't have much credit yet"] },
       { id: "messages", type: "radio", label: "How would you like to get your program messages?", required: true, options: ["Text", "Instagram DM", "Email"] },

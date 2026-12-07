@@ -25,7 +25,7 @@ function field(key, f) {
     case "date":
       return `<label class="sf-field"><span>${esc(f.label)}${star(f)}</span><input id="${id}" name="${f.id}" type="date"${req}></label>`;
     case "text":
-      return `<label class="sf-field"><span>${esc(f.label)}${star(f)}</span><input id="${id}" name="${f.id}" maxlength="100"${req}></label>`;
+      return `<label class="sf-field"><span>${esc(f.label)}${star(f)}</span><input id="${id}" name="${f.id}" maxlength="100"${f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : ""}${req}></label>`;
     case "address":
       return `<fieldset class="sf-field"><legend>${esc(f.label)}${star(f)}</legend>
   <label>Street address<input name="${f.id}.street" autocomplete="address-line1" maxlength="120"></label>

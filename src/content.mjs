@@ -229,7 +229,7 @@ const buwrCallout = (u) => `<section class="band-tight">
     <a class="buwr-callout" href="${u("/break-up-with-renting/")}">
       <span class="eyebrow">Free 6-month program · January to June 2027</span>
       <strong>Break Up With Renting</strong>
-      <span>For Calgarians in their 20s who want to own a home. Learn the four things every lender looks at, join live Q&amp;As, and graduate in June with your real numbers. Free, always.</span>
+      <span>For Calgarians in their 20s and 30s who want to own a home. Learn the four things every lender looks at, join live Q&amp;As, and graduate in June with your real numbers. Free, always.</span>
       <span class="more">See the program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
     </a>
   </div>
@@ -546,7 +546,7 @@ export function pages({ posts }) {
     <div class="buwr-home-copy">
       <span class="eyebrow">Free 6-month program · January to June 2027</span>
       <h2>Break Up With Renting</h2>
-      <p class="lead">For Calgarians in their 20s who rent, live with their parents or are still in school. Learn the four things every lender looks at, join live Q&amp;As, and graduate in June with your real numbers. Free, always.</p>
+      <p class="lead">For Calgarians in their 20s and 30s who rent, live with their parents or are still in school. Learn the four things every lender looks at, join live Q&amp;As, and graduate in June with your real numbers. Free, always.</p>
       <ul class="buwr-home-four" aria-label="The four sessions">
         <li><span>1</span>Credit</li><li><span>2</span>Down payment</li><li><span>3</span>Income</li><li><span>4</span>Your number</li>
       </ul>

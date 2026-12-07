@@ -164,12 +164,67 @@ function scopeCss(css) {
 .tool .empty { border: 0; padding: 0; text-align: left; }
 .tool [hidden] { display: none !important; }`;
 }
-function loadTool(file) {
+// opts.publicMode: the public scorecard (same file as the members one): its own intro line, a block
+// inserted under the results, and a flag the tool reads to drop the "which scorecard" question
+function loadTool(file, opts = {}) {
   let html = fs.readFileSync(path.join(DIR, "tools", file), "utf8").replace(/__SEND_TO_ROBIN_URL__/g, BUWR.sendToRobinUrl);
   let css = "";
   html = html.replace(/<style>([\s\S]*?)<\/style>/g, (all, block) => { css += block + "\n"; return ""; });
-  return `<style>${scopeCss(css)}</style>\n<div class="tool">${html}</div>`;
+  let flag = "";
+  if (opts.publicMode) {
+    const before = html;
+    html = html.replace(/<p class="intro">[\s\S]*?<\/p>/, `<p class="intro">${opts.intro}</p>`).replace('<div id="s2rMount"></div>', opts.underResults + '<div id="s2rMount"></div>');
+    if (html === before || !html.includes(opts.underResults)) throw new Error("Public scorecard: couldn't place the intro or the join block in " + file);
+    flag = "<script>window.BWR_PUBLIC_SCORECARD = true;</script>\n";
+  }
+  return `<style>${scopeCss(css)}</style>\n${flag}<div class="tool">${html}</div>`;
 }
+
+// ---------- scorecard front door: deadline line, join block, "bring your person" ----------
+const PREVIEW_BUILD = process.argv.includes("--preview");
+// The honest deadline, from the content file (or the "full" message once the switch is on)
+const crewLine = (withNextGroup) => {
+  const f = BUWR.foundingCrew;
+  if (f.full) return f.fullMessage;
+  return `The Founding Crew is capped at ${f.cap}. Join before ${f.joinByLabel} to graduate with them in June.` + (withNextGroup && f.nextGroup ? ` The next group starts in ${f.nextGroup}.` : "");
+};
+const SHARE_URL = "https://www.breakupwithrenting.ca/scorecard";
+const SHARE_TEXT = "Took this 2-minute mortgage-ready quiz. See what you get: " + SHARE_URL;
+// Phones get the built-in share sheet; elsewhere (or if it's not available) copy, text or email the link
+const shareBlock = () => `<div class="share-person">
+  <button class="sp-btn" type="button" data-share>Buying with someone? Send them the scorecard</button>
+  <div class="sp-more" hidden>
+    <button class="sp-link" type="button" data-copy>Copy the link</button>
+    <a class="sp-link" href="sms:?&amp;body=${encodeURIComponent(SHARE_TEXT)}">Text it</a>
+    <a class="sp-link" href="mailto:?subject=${encodeURIComponent("A 2-minute mortgage-ready quiz")}&amp;body=${encodeURIComponent(SHARE_TEXT)}">Email it</a>
+    <span class="sp-msg" role="status" aria-live="polite"></span>
+  </div>
+</div>`;
+const SHARE_SCRIPT = `<script>
+(() => {
+  const TEXT = ${JSON.stringify(SHARE_TEXT)}, LINK = ${JSON.stringify(SHARE_URL)};
+  document.querySelectorAll(".share-person").forEach((box) => {
+    const more = box.querySelector(".sp-more"), msg = box.querySelector(".sp-msg");
+    box.querySelector("[data-share]").addEventListener("click", async () => {
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+        try { await navigator.share({ text: TEXT }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      more.hidden = false;
+    });
+    box.querySelector("[data-copy]").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(LINK); msg.textContent = "Link copied."; } catch (e) { msg.textContent = "Copy this link: " + LINK; }
+    });
+  });
+})();
+</script>`;
+// Shown under the results on the public scorecard
+const scorecardJoin = (u) => `<div class="pj">
+  <h3 class="pj-h">Want to raise this score by June?</h3>
+  <p class="pj-p">Join Break Up With Renting free. Robin walks you through the four things every lender looks at, one short tip at a time.</p>
+  <a class="pj-btn" href="${u(BASE + "/#join")}">Join free →</a>
+  <p class="pj-small">${crewLine(false)}</p>
+  ${shareBlock()}
+</div>`;
 
 const download = (d) =>
   d.url
@@ -186,16 +241,19 @@ export function buwrPages() {
     route: BASE + "/",
     title: "Break Up With Renting",
     exactTitle: "Break Up With Renting | Free 6-Month First-Time Buyer Program in Calgary",
-    description: "A free 6-month program for Calgarians in their 20s. Learn the four things every lender looks at, join live Q&As, and graduate with your real numbers.",
+    description: "A free 6-month program for Calgarians in their 20s and 30s. Learn the four things every lender looks at, join live Q&As, and graduate with your real numbers.",
     body: ({ u, a }) => `
 <section class="buwr-hero">
   <div class="wrap">
     <div class="stack">
       <span class="eyebrow">Free 6-month program · ${S.programDates}</span>
       <h1>Break Up<br><em>With Renting.</em></h1>
-      <p class="lead">A free 6-month program for Calgarians in their 20s who want to own a home. Learn what lenders look at, then graduate in June with your real numbers. Real tips, no homework.</p>
-      <div class="actions"><a class="btn btn-orange" href="#join">Join free ${arrow}</a>${memberBtn(u)}</div>
+      <p class="lead">We help Calgarians in their 20s and 30s find out exactly what it takes to buy their first home, without a sales pitch, homework, or feeling dumb about money.</p>
+      <p>A free 6-month program for Calgarians in their 20s and 30s who want to own a home. Learn what lenders look at, then graduate in June with your real numbers. Real tips, no homework.</p>
+      <div class="actions"><a class="btn btn-orange" href="#join">Join free ${arrow}</a><a class="btn btn-line" href="${u(BASE + "/scorecard")}">Take the 2-minute scorecard</a></div>
       <p class="hero-note">Free. Always. No credit check to join.</p>
+      <p class="hero-note">${crewLine(true)}</p>
+      <p class="hero-member">Already a member? <a class="text-link" href="${u(BASE + "/login")}" data-member-login>Member login</a></p>
     </div>
     <div class="stack">
       ${people(a)}
@@ -278,16 +336,36 @@ export function buwrPages() {
   </div>
 </section>
 
+${S.proofStories.length ? `<section class="band">
+  <div class="wrap">
+    <h2 style="margin-bottom:24px">They bought in their 20s.</h2>
+    <div class="cards proof-cards">
+      ${S.proofStories.map((p) => `<figure class="card proof-card">${p.photo ? `<img src="${a("buwr/" + p.photo)}" alt="${p.name}" width="120" height="120" loading="lazy">` : ""}<blockquote>“${p.quote}”</blockquote><figcaption><strong>${p.name}</strong>${p.detail ? `<span>${p.detail}</span>` : ""}</figcaption></figure>`).join("")}
+    </div>
+  </div>
+</section>` : ""}
+${S.promises.approved || PREVIEW_BUILD ? `<section class="band">
+  <div class="wrap">
+    <h2 style="margin-bottom:24px">${S.promises.title}</h2>
+    <ol class="promises">${S.promises.items.map((p, i) => `<li><span class="promise-num">${i + 1}</span><div><h3>${p.title}</h3><p>${p.text}</p></div></li>`).join("")}</ol>
+  </div>
+</section>` : ""}
+
 <section class="band band-mist">
   <div class="wrap narrow">
     <h2 style="margin-bottom:24px">Questions you might have</h2>
     <div class="faq">
       <details><summary>Is it really free?</summary><p>Yes. Free, always. There's no credit check to join.</p></details>
+      <details><summary>Is this a sales pitch?</summary><p>We're upfront about it. In June we offer a free pre-approval so you can see your real numbers. You don't have to take it.</p></details>
+      <details><summary>Will this hurt my credit?</summary><p>No. Nothing in the program checks your credit.</p></details>
       <details><summary>How long is it?</summary><p>Six months, January to June 2027.</p></details>
       <details><summary>How much time does it take?</summary><p>A few minutes every two weeks, then weekly in May and June. It's tips and information, not homework.</p></details>
       <details><summary>Can I join partway?</summary><p>Yes. You'll start with the current session, and all earlier tools stay open to you.</p></details>
       <details><summary>I'm not planning to buy for years. Is this for me?</summary><p>Perfect. You'll graduate knowing exactly where you stand, then we'll keep helping you save until you're ready.</p></details>
       <details><summary>Who sees my information?</summary><p>Only Robin and Sherri. When you sign up, or send your results to Robin from a tool, your answers are emailed to us. They aren't stored on this website, and they're never shared or sold. Your budget and debt numbers stay on your own phone or computer unless you choose to send them. <a class="text-link" href="${u("/privacy")}">Our privacy policy</a> has the details.</p></details>
+      <details><summary>Do I have to share my numbers?</summary><p>No. Your tools stay on your phone unless you choose to send them to Robin.</p></details>
+      <details><summary>I'm in my 30s. Is this for me?</summary><p>Yes. It's for anyone in their 20s or 30s who hasn't bought yet.</p></details>
+      <details><summary>Can I do this with my partner or roommate?</summary><p>Yes, and we'd love that. You both sign up, and you go through it together.</p></details>
       <details><summary>Do I have to come in person?</summary><p>No. Everything works from your phone. Live Q&amp;As are on Zoom, with an in-person option if you'd like to meet.</p></details>
     </div>
   </div>
@@ -299,6 +377,7 @@ export function buwrPages() {
       <span class="eyebrow">Join free</span>
       <h2>Ready to break up with renting?</h2>
       <p class="lead">Sign up below. You'll get a quick note from Robin now, and your members link and password in December.</p>
+      <p class="crew-line">${crewLine(true)}</p>
       <div class="member-login-row"><p>Already a member?</p>${memberBtn(u)}</div>
     </div>
     ${siteForm("crew", { source: "website_buwr", success: u(BASE + "/welcome") })}
@@ -342,8 +421,10 @@ ${loginKit(u)}`,
     <h1>You're in! <span aria-hidden="true">🎉</span></h1>
     <p class="lead">Check your inbox for a quick note from Robin. In December, you'll get your welcome email and text with your link and password to the members area. We kick off in January 2027.</p>
     <div class="actions"><a class="btn btn-orange" href="${S.instagramUrl}" ${ext}>Follow ${S.instagramHandle} ↗</a><a class="btn btn-line" href="${u(BASE + "/")}">Back to the program</a></div>
+    ${shareBlock()}
   </div>
-</section>`,
+</section>
+${SHARE_SCRIPT}`,
   });
 
   // Members hub
@@ -366,6 +447,7 @@ ${loginKit(u)}`,
       <div class="portrait small"><img src="${a("photos/robin.jpg")}" alt="Robin Bureyko" width="96" height="110"></div>
       <div><span class="eyebrow">Members hub</span><h1>Welcome to the crew.</h1><p>Glad you're here. Start with the Mortgage-Ready Scorecard, then pick one tool a week. Questions any time: text me at ${SITE.robin.phone}. <em>Robin</em></p><button class="logout-link" type="button" data-member-logout>Log out</button></div>
     </div>
+    ${shareBlock()}
   </div>
 </section>
 
@@ -408,6 +490,7 @@ ${loginKit(u)}`,
 </section>
 ${TIP_SCRIPT}
 ${loginKit(u)}
+${SHARE_SCRIPT}
 
 <section class="band-tight">
   <div class="wrap">
@@ -450,6 +533,26 @@ ${loginKit(u)}
   </div>
 </section>`;
     },
+  });
+
+  // Public scorecard: the front door. Same tool as the members scorecard, no password, then an invitation to join.
+  list.push({
+    route: BASE + "/scorecard",
+    title: "Mortgage-Ready Scorecard",
+    exactTitle: "Am I Mortgage-Ready? Free 2-Minute Scorecard | Break Up With Renting",
+    description: "8 quick questions for Calgarians in their 20s and 30s. See your score straight away, no sign-up needed.",
+    body: ({ u }) => `
+<section class="band-tight buwr-tool">
+  <div class="wrap">
+    <a class="back-link" href="${u(BASE + "/")}">← Break Up With Renting</a>
+    ${loadTool("scorecard.html", {
+      publicMode: true,
+      intro: "2 minutes. 8 questions. See how mortgage-ready you are. Nobody sees your answers unless you choose to send them to Robin.",
+      underResults: scorecardJoin(u),
+    })}
+  </div>
+</section>
+${SHARE_SCRIPT}`,
   });
 
   // Session 1 tool pages

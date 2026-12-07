@@ -11,6 +11,36 @@
     "title": "Every lender looks at four things.",
     "text": "We'll walk you through each one, then show you your real number."
   },
+  "_foundingCrew_note": "The honest deadline. cap and joinBy are confirmed (Dec 2). nextGroup stays null until the late-August date is confirmed; then e.g. \"late August 2027\". Set full to true once 50 people have joined: the deadline line swaps to fullMessage (wording to confirm).",
+  "foundingCrew": {
+    "cap": 50,
+    "joinBy": "2027-02-24",
+    "joinByLabel": "February 24",
+    "nextGroup": null,
+    "full": false,
+    "fullMessage": "The Founding Crew is full. Sign up below and we'll let you know when the next group starts."
+  },
+  "_promises_note": "Shown on the public page only once approved is true (Robin's OK plus a Mortgage Architects compliance check). Preview builds always show them.",
+  "promises": {
+    "approved": false,
+    "title": "Our three promises",
+    "items": [
+      {
+        "title": "We only call if you ask.",
+        "text": "Everything comes by email and text."
+      },
+      {
+        "title": "Nothing in the program checks your credit.",
+        "text": "If you choose a pre-approval in June, we'll tell you before any credit check."
+      },
+      {
+        "title": "You can leave any time.",
+        "text": "Reply STOP or unsubscribe."
+      }
+    ]
+  },
+  "_proofStories_note": "Real stories only, with the person's written OK. While this list is empty the section stays hidden. Each story: name, detail (e.g. \"Bought at 26\"), quote, and optionally photo (a file in src/assets/buwr/).",
+  "proofStories": [],
   "_sessions_note": "The four sessions, one for each thing every lender looks at. Session names are drafts until Sherri and Robin confirm them.",
   "sessions": [
     {

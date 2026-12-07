@@ -354,19 +354,22 @@ document.getElementById("retake").addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
+// Public mode (breakupwithrenting.ca/scorecard): no "which scorecard" question; it counts as "Just checking"
+const PUBLIC_MODE = !!window.BWR_PUBLIC_SCORECARD;
 const STAGES = { work: "Working full time", "school-done": "In school, finishing within a year", school: "In school, more than a year to go", parttime: "Part-time, contract or gig work", looking: "Not working, looking for work" };
 let lastResult = null;
 const s2r = SendToRobin.mount(document.getElementById("s2rMount"), {
   tool: "scorecard", toolName: "Mortgage-Ready Scorecard",
   lead: "Robin will look over your score and get back to you with what to tackle first. You'll get a copy by email too.",
   questionHint: "e.g. What should I work on first?",
-  extraHtml: '<label class="f">Which scorecard is this?<select id="scorecard-kind"><option>Start of program (January)</option><option>Graduation (June)</option><option>Just checking</option></select></label>',
+  extraHtml: PUBLIC_MODE ? "" : '<label class="f">Which scorecard is this?<select id="scorecard-kind"><option>Start of program (January)</option><option>Graduation (June)</option><option>Just checking</option></select></label>',
   detailsLabel: "Include my answer to each question (like my credit score range)",
   detailsOffNote: "Robin sees your score and focus areas, not your answer to each question.",
   detailsOnNote: "Robin also sees your answer to each of the 8 questions.",
   getSummary: () => {
     if (!lastResult) return [{ label: "Score", value: "Not calculated yet" }];
-    const kind = document.getElementById("scorecard-kind").value;
+    const kindEl = document.getElementById("scorecard-kind");
+    const kind = kindEl ? kindEl.value : "Just checking";
     const rows = [
       { label: "Score", value: lastResult.total + " out of 24" },
       { label: "Result", value: lastResult.band },
