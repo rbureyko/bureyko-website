@@ -30,7 +30,7 @@
   .remove { position: absolute; top: 8px; right: 10px; border: 0; background: none; color: var(--muted); font-size: 22px; cursor: pointer; line-height: 1; }
   .btn { display: block; width: 100%; padding: 14px; border: 0; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; }
   .btn.add { background: transparent; color: var(--blue); border: 2px dashed var(--light-blue); }
-  .btn.go { background: var(--orange); color: #fff; margin-top: 18px; font-size: 17px; }
+  .btn.go { background: var(--orange); color: #193C66; margin-top: 18px; font-size: 17px; }
   .toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
   .toggle label { border: 1px solid var(--line); border-radius: 10px; padding: 12px; cursor: pointer; color: var(--ink); font-size: 14px; font-weight: 400; }
   .toggle label strong { display: block; color: var(--blue); font-size: 15px; }
@@ -44,10 +44,10 @@
   .stat { background: var(--fill); color: var(--on-fill); border-radius: 14px; padding: 16px; }
   .stat .v { font-size: 24px; font-weight: 800; line-height: 1.2; }
   .stat .l { font-size: 13px; opacity: .9; }
-  .stat.alt { background: var(--orange); }
+  .stat.alt { background: var(--orange); color: #193C66; }
   ol.plan { padding-left: 0; list-style: none; counter-reset: n; margin: 0; }
   ol.plan li { counter-increment: n; border: 1px solid var(--line); border-radius: 12px; padding: 12px 12px 12px 52px; margin-bottom: 8px; position: relative; }
-  ol.plan li::before { content: counter(n); position: absolute; left: 12px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  ol.plan li::before { content: counter(n); position: absolute; left: 12px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: #193C66; font-weight: 700; display: grid; place-items: center; }
   .note { background: var(--soft); border-radius: 12px; padding: 14px; margin-top: 14px; font-size: 15px; }
   footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 
@@ -117,7 +117,7 @@
   .s2r .preview dt { color: var(--muted); }
   .s2r .preview dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
   .s2r .note { font-size: 13px; color: var(--muted); }
-  .s2r .go { border: 0; border-radius: 12px; padding: 15px; background: var(--orange); color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; width: 100%; }
+  .s2r .go { border: 0; border-radius: 12px; padding: 15px; background: var(--orange); color: #193C66; font-size: 17px; font-weight: 700; cursor: pointer; width: 100%; }
   .s2r .go[disabled] { opacity: .6; cursor: wait; }
   .s2r .go:focus-visible, .s2r input:focus-visible, .s2r select:focus-visible, .s2r textarea:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
   .s2r .status { font-weight: 600; min-height: 1.2em; }
