@@ -96,7 +96,7 @@ ${jsonld}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${route.startsWith("/break-up-with-renting") ? "" : `<a class="promo-strip" href="${u("/break-up-with-renting/")}"><span>Free 6-month program for Calgarians in their 20s: <strong>Break Up With Renting</strong> <span aria-hidden="true">→</span></span></a>`}
+${route.startsWith("/break-up-with-renting") ? "" : `<a class="promo-strip" href="${u("/break-up-with-renting/")}"><span>Free 6-month program for Calgarians in their 20s and 30s: <strong>Break Up With Renting</strong> <span aria-hidden="true">→</span></span></a>`}
 <header class="header">
   <div class="wrap">
     <a class="lockup" href="${u("/")}" aria-label="${esc(SITE.name)}, powered by Mortgage Architects. Home">
