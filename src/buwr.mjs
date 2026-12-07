@@ -249,7 +249,7 @@ export function buwrPages() {
       <span class="eyebrow">Free 6-month program · ${S.programDates}</span>
       <h1>Break Up<br><em>With Renting.</em></h1>
       <p class="lead">We help Calgarians in their 20s and 30s find out exactly what it takes to buy their first home, without a sales pitch, homework, or feeling dumb about money.</p>
-      <p>A free 6-month program for Calgarians in their 20s and 30s who want to own a home. Learn what lenders look at, then graduate in June with your real numbers. Real tips, no homework.</p>
+      <p>A free 6-month program. Learn what lenders look at, then graduate in June with your real numbers. Real tips, no homework.</p>
       <div class="actions"><a class="btn btn-orange" href="#join">Join free ${arrow}</a><a class="btn btn-line" href="${u(BASE + "/scorecard")}">Take the 2-minute scorecard</a></div>
       <p class="hero-note">Free. Always. No credit check to join.</p>
       <p class="hero-note">${crewLine(true)}</p>
