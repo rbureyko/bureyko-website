@@ -60,7 +60,7 @@ const NAV = [
   ["Blog", "/blog/"],
 ];
 
-function layout({ route, title, exactTitle, description, body, jsonld = "", noindex = false, ogType = "website", ogImage, keywords }, h) {
+function layout({ route, title, exactTitle, description, body, jsonld = "", noindex = false, robots, ogType = "website", ogImage, keywords }, h) {
   const { u, a } = h;
   const fullTitle = exactTitle || (route === "/" ? title : `${title} | ${SITE.name}`);
   const image = SITE.url + "/assets/" + (ogImage || "og-image.png");
@@ -76,7 +76,7 @@ function layout({ route, title, exactTitle, description, body, jsonld = "", noin
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
-${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
+${noindex ? `<meta name="robots" content="${robots || "noindex"}">` : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(SITE.name)}">
 <meta property="og:title" content="${esc(fullTitle)}">

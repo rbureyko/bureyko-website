@@ -535,6 +535,30 @@ ${SHARE_SCRIPT}
     },
   });
 
+  // Welcome video (linked from Robin's welcome email). Hidden: not in menus or the sitemap, noindex/nofollow,
+  // but no password, so it plays straight from the email. Later videos follow the same pattern at /video/<name>.
+  list.push({
+    route: BASE + "/welcome-video",
+    title: "Welcome to Break Up With Renting",
+    exactTitle: "Welcome to Break Up With Renting",
+    description: "A quick hello from Robin.",
+    noindex: true,
+    robots: "noindex, nofollow",
+    body: ({ u, a }) => `
+<section class="band">
+  <div class="wrap narrow welcome-video">
+    <h1>Welcome to Break Up With Renting</h1>
+    <p class="lead">A quick hello from Robin</p>
+    <video controls playsinline preload="metadata" poster="${a("video/welcome-poster.jpg")}" width="720" height="1280">
+      <source src="${a("video/welcome.mp4")}" type="video/mp4">
+      Your browser can't play this video. <a href="${a("video/welcome.mp4")}">Download it here.</a>
+    </video>
+    <a class="btn btn-orange" href="${u(MEMBERS + "/scorecard")}">Take the Mortgage-Ready Scorecard ${arrow}</a>
+    <p>Members password is in your welcome email. Questions? Text Robin at <a class="text-link" href="sms:${SITE.robin.tel}">${SITE.robin.phone}</a>.</p>
+  </div>
+</section>`,
+  });
+
   // Public scorecard: the front door. Same tool as the members scorecard, no password, then an invitation to join.
   list.push({
     route: BASE + "/scorecard",

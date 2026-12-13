@@ -536,3 +536,10 @@ a.card:hover{background:var(--mist)}
 .proof-card blockquote{margin:0;font-size:1.05rem;color:var(--ink)}
 .proof-card figcaption{display:grid;gap:2px}
 .proof-card figcaption span{font-size:.9rem;color:var(--blue)}
+
+/* Break Up With Renting: welcome video page */
+.welcome-video{text-align:center;display:grid;gap:16px;justify-items:center}
+.welcome-video h1{font-size:clamp(1.9rem,5vw,2.6rem);margin:0}
+.welcome-video .lead{margin:0}
+.welcome-video video{display:block;width:100%;max-width:400px;height:auto;aspect-ratio:9/16;border-radius:14px;background:#000}
+.welcome-video p{margin:0}
