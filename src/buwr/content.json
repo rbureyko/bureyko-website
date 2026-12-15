@@ -217,12 +217,7 @@
   "videos": {
     "_note": "Paste the YouTube link (unlisted is fine for members videos). null shows 'Video coming soon'. Session intros hosted on this site are an object: page (the members page that plays it), file and poster (in src/assets/video/, with a random name so the file's address is hard to guess) and length.",
     "welcome": null,
-    "session1Intro": {
-      "page": "/break-up-with-renting/members/session-1-video",
-      "file": "video/session-1-1024b2ba53.mp4",
-      "poster": "video/session-1-1024b2ba53-poster.jpg",
-      "length": "0:46"
-    },
+    "session1Intro": null,
     "session2Intro": null,
     "session3Intro": null,
     "session4Intro": null,
