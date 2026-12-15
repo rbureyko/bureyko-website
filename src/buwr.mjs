@@ -89,6 +89,12 @@ const loginSheet = () => `<dialog class="login-sheet" id="loginSheet" aria-label
   </div>
 </dialog>`;
 
+// A vertical program video stored on this site (plays inline on phones, never on its own)
+const mp4 = (a, file, poster) => `<video controls playsinline preload="metadata" poster="${a(poster)}" width="720" height="1280">
+      <source src="${a(file)}" type="video/mp4">
+      Your browser can't play this video. <a href="${a(file)}">Download it here.</a>
+    </video>`;
+
 const backLink = (u) => `<a class="back-link" href="${u(MEMBERS + "/")}">← Back to members hub</a>`;
 
 // The next live Q&A: the first one whose week hasn't ended yet (checked when the site is built)
@@ -454,7 +460,9 @@ ${SHARE_SCRIPT}`,
 <section class="band-tight session-block" id="session-1">
   <div class="wrap">
     <h2 class="hub-title">Session 1: ${s1.name} · ${s1.months} · “${s1.question}”</h2>
-    <div class="session-intro-video">${video(S.videos.session1Intro, "Session 1 intro")}</div>
+    ${S.videos.session1Intro && S.videos.session1Intro.page
+      ? `<a class="btn btn-line session-video-link" href="${u(S.videos.session1Intro.page)}">▶ Watch Robin's Session 1 intro${S.videos.session1Intro.length ? ` (${S.videos.session1Intro.length})` : ""}</a>`
+      : `<div class="session-intro-video">${video(S.videos.session1Intro, "Session 1 intro")}</div>`}
 
     <p class="tip-preview-note" id="tipPreviewNote" hidden>Preview mode: every tip is showing, including ones that aren't released yet.</p>
     <div class="tip-grid">${S.session1Tips.map((tip) => tipCard(tip, u)).join("")}</div>
@@ -535,6 +543,34 @@ ${SHARE_SCRIPT}
     },
   });
 
+  // Session 1 video (members only; linked from the Jan 5 email and the members hub)
+  const s1v = S.videos.session1Intro;
+  if (s1v && s1v.page) {
+    const qa = S.liveQA[0];
+    const qaWhen = qa.date && qa.time
+      ? new Date(qa.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + ", " +
+        (() => { const [h, m] = qa.time.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"} MT`; })()
+      : null;
+    list.push({
+      route: s1v.page.replace(/^\/break-up-with-renting/, BASE),
+      title: "Session 1 Video: Credit Glow-Up",
+      description: "Robin's Session 1 intro: Credit Glow-Up.",
+      noindex: true,
+      protect: true,
+      body: ({ u, a }) => `
+<section class="band">
+  <div class="wrap narrow welcome-video">
+    <span class="eyebrow">Session 1 · ${S.sessions[0].months}</span>
+    <h1>${S.sessions[0].name}</h1>
+    ${mp4(a, s1v.file, s1v.poster)}
+    <a class="btn btn-orange" href="${u(MEMBERS + "/")}">Back to your members area ${arrow}</a>
+    <p>${qaWhen ? `Live Q&amp;A: ${qaWhen}. ` : ""}Questions? Text Robin at <a class="text-link" href="sms:${SITE.robin.tel}">${SITE.robin.phone}</a>.</p>
+    <p class="fine">General information, not financial advice.</p>
+  </div>
+</section>`,
+    });
+  }
+
   // Welcome video (linked from Robin's welcome email). Hidden: not in menus or the sitemap, noindex/nofollow,
   // but no password, so it plays straight from the email. Later videos follow the same pattern at /video/<name>.
   list.push({
@@ -549,10 +585,7 @@ ${SHARE_SCRIPT}
   <div class="wrap narrow welcome-video">
     <h1>Welcome to Break Up With Renting</h1>
     <p class="lead">A quick hello from Robin</p>
-    <video controls playsinline preload="metadata" poster="${a("video/welcome-poster.jpg")}" width="720" height="1280">
-      <source src="${a("video/welcome.mp4")}" type="video/mp4">
-      Your browser can't play this video. <a href="${a("video/welcome.mp4")}">Download it here.</a>
-    </video>
+    ${mp4(a, "video/welcome.mp4", "video/welcome-poster.jpg")}
     <a class="btn btn-orange" href="${u(MEMBERS + "/scorecard")}">Take the Mortgage-Ready Scorecard ${arrow}</a>
     <p>Members password is in your welcome email. Questions? Text Robin at <a class="text-link" href="sms:${SITE.robin.tel}">${SITE.robin.phone}</a>.</p>
   </div>

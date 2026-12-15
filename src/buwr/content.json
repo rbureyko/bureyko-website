@@ -215,9 +215,14 @@
   },
   "_liveQA_note": "Fill in date as YYYY-MM-DD and time/endTime as Calgary time, e.g. \"19:00\". Until a date is set, the week shows with 'Exact day and time coming soon'. The members hub shows the next Q&A whose day or week hasn't ended yet, plus graduation as its own highlighted event, and offers an 'Add to calendar' file once the date, time and Zoom link are all set.",
   "videos": {
-    "_note": "Paste the YouTube link (unlisted is fine for members videos). null shows 'Video coming soon'.",
+    "_note": "Paste the YouTube link (unlisted is fine for members videos). null shows 'Video coming soon'. Session intros hosted on this site are an object: page (the members page that plays it), file and poster (in src/assets/video/, with a random name so the file's address is hard to guess) and length.",
     "welcome": null,
-    "session1Intro": null,
+    "session1Intro": {
+      "page": "/break-up-with-renting/members/session-1-video",
+      "file": "video/session-1-1024b2ba53.mp4",
+      "poster": "video/session-1-1024b2ba53-poster.jpg",
+      "length": "0:46"
+    },
     "session2Intro": null,
     "session3Intro": null,
     "session4Intro": null,

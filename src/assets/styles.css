@@ -543,3 +543,4 @@ a.card:hover{background:var(--mist)}
 .welcome-video .lead{margin:0}
 .welcome-video video{display:block;width:100%;max-width:400px;height:auto;aspect-ratio:9/16;border-radius:14px;background:#000}
 .welcome-video p{margin:0}
+.session-video-link{margin:0 0 24px}
