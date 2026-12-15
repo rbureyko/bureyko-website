@@ -111,8 +111,11 @@ const eventWhen = (q) =>
   q.date && q.time
     ? `${fmtDay(q.date)}, ${timeRange(q.time, q.endTime)} (Calgary time)`
     : `${q.week ? "Week of " + q.week + ". " : ""}Exact day and time coming soon.`;
+// An event's Zoom link: from its GitHub secret (named in the content file) so the passcode never sits in the public code
+const zoomFor = (q) => (q && q.zoomSecret && process.env[q.zoomSecret]) || BUWR.zoomUrl || null;
 const icsLink = (q) => {
-  if (!q.date || !q.time || !BUWR.zoomUrl) return "";
+  const zoom = zoomFor(q);
+  if (!q.date || !q.time || !zoom) return "";
   const [h, m] = q.time.split(":").map(Number);
   const pad = (n) => String(n).padStart(2, "0");
   const start = `${q.date.replace(/-/g, "")}T${pad(h)}${pad(m)}00`;
@@ -121,7 +124,7 @@ const icsLink = (q) => {
   const ics = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Bureyko Mortgage Partners//Break Up With Renting//EN", "BEGIN:VEVENT",
     `UID:buwr-${q.session ? "qa-" + q.session : "graduation"}-${q.date}@bureykomortgages.ca`, `DTSTART;TZID=America/Edmonton:${start}`, `DTEND;TZID=America/Edmonton:${end}`,
-    `SUMMARY:Break Up With Renting: ${q.label}`, `DESCRIPTION:Join on Zoom: ${BUWR.zoomUrl}`, `URL:${BUWR.zoomUrl}`, "END:VEVENT", "END:VCALENDAR",
+    `SUMMARY:Break Up With Renting: ${q.label}`, `DESCRIPTION:Join on Zoom: ${zoom}`, `URL:${zoom}`, "END:VEVENT", "END:VCALENDAR",
   ].join("\r\n");
   return `<a class="btn btn-line btn-sm" download="break-up-with-renting-${q.session ? "qa" : "graduation"}.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}">Add to calendar</a>`;
 };
@@ -444,7 +447,7 @@ ${SHARE_SCRIPT}`,
       const q = nextQA();
       const g = S.graduation;
       const s1 = S.sessions[0];
-      const zoomBtn = S.zoomUrl ? `<a class="btn btn-orange" href="${S.zoomUrl}" ${ext}>Join on Zoom ↗</a>` : `<span class="btn btn-line is-disabled" aria-disabled="true">Zoom link coming soon</span>`;
+      const zoomBtn = zoomFor(q) ? `<a class="btn btn-orange" href="${zoomFor(q)}" ${ext}>Join on Zoom ↗</a>` : `<span class="btn btn-line is-disabled" aria-disabled="true">Zoom link coming soon</span>`;
       const venue = `Prefer in person? Office Hours with Robin: ${S.officeHoursVenue ? S.officeHoursVenue : "venue coming soon"}.`;
       return `
 <section class="band-tight buwr-members-top">

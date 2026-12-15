@@ -14,8 +14,8 @@
   "_foundingCrew_note": "The honest deadline. cap and joinBy confirmed Dec 2; next group start (\"on October 4, 2027\", written as it reads after \"The next group starts\") confirmed Dec 7. People can keep joining after the 50th sign-up, so full stays false; if it's ever switched on, the line swaps to fullMessage.",
   "foundingCrew": {
     "cap": 50,
-    "joinBy": "2027-02-24",
-    "joinByLabel": "February 24",
+    "joinBy": "2027-02-17",
+    "joinByLabel": "February 17",
     "nextGroup": "on October 4, 2027",
     "full": false,
     "fullMessage": "The Founding Crew is full. Sign up below and we'll let you know when the next group starts."
@@ -180,10 +180,11 @@
       "session": 1,
       "label": "Session 1 live Q&A",
       "week": null,
-      "endsOn": "2027-02-24",
-      "date": "2027-02-24",
+      "endsOn": "2027-02-17",
+      "date": "2027-02-17",
       "time": "19:00",
-      "endTime": "19:45"
+      "endTime": "19:45",
+      "zoomSecret": "ZOOM_SESSION_1"
     },
     {
       "session": 2,
@@ -192,7 +193,8 @@
       "endsOn": "2027-04-30",
       "date": null,
       "time": null,
-      "endTime": null
+      "endTime": null,
+      "zoomSecret": "ZOOM_SESSION_2"
     },
     {
       "session": 3,
@@ -201,7 +203,8 @@
       "endsOn": "2027-05-28",
       "date": null,
       "time": null,
-      "endTime": null
+      "endTime": null,
+      "zoomSecret": "ZOOM_SESSION_3"
     }
   ],
   "graduation": {
@@ -211,9 +214,10 @@
     "date": null,
     "time": null,
     "endTime": null,
-    "text": "A Zoom celebration with an in-person option, ending with your pre-approval invite."
+    "text": "A Zoom celebration with an in-person option, ending with your pre-approval invite.",
+    "zoomSecret": "ZOOM_GRADUATION"
   },
-  "_liveQA_note": "Fill in date as YYYY-MM-DD and time/endTime as Calgary time, e.g. \"19:00\". Until a date is set, the week shows with 'Exact day and time coming soon'. The members hub shows the next Q&A whose day or week hasn't ended yet, plus graduation as its own highlighted event, and offers an 'Add to calendar' file once the date, time and Zoom link are all set.",
+  "_liveQA_note": "Fill in date as YYYY-MM-DD and time/endTime as Calgary time, e.g. \"19:00\". Until a date is set, the week shows with 'Exact day and time coming soon'. The members hub shows the next Q&A whose day or week hasn't ended yet, plus graduation as its own highlighted event, and offers an 'Add to calendar' file once the date, time and Zoom link are all set. Zoom links include the meeting passcode, so they are NOT kept in this public file: each event's link is a GitHub Actions secret named in zoomSecret (ZOOM_SESSION_1, ZOOM_SESSION_2, ZOOM_SESSION_3, ZOOM_GRADUATION). It is added only inside the password-protected members hub when the site is built. zoomUrl above stays null.",
   "videos": {
     "_note": "Paste the YouTube link (unlisted is fine for members videos). null shows 'Video coming soon'. Session intros hosted on this site are an object: page (the members page that plays it), file and poster (in src/assets/video/, with a random name so the file's address is hard to guess) and length.",
     "welcome": null,

@@ -25,6 +25,10 @@ jobs:
           BASE_PATH: ""
           CUSTOM_DOMAIN: "1"
           MEMBERS_PASSWORD: ${{ secrets.MEMBERS_PASSWORD }}
+          ZOOM_SESSION_1: ${{ secrets.ZOOM_SESSION_1 }}
+          ZOOM_SESSION_2: ${{ secrets.ZOOM_SESSION_2 }}
+          ZOOM_SESSION_3: ${{ secrets.ZOOM_SESSION_3 }}
+          ZOOM_GRADUATION: ${{ secrets.ZOOM_GRADUATION }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
