@@ -214,7 +214,7 @@
     "date": null,
     "time": null,
     "endTime": null,
-    "text": "A Zoom celebration with an in-person option, ending with your pre-approval invite.",
+    "text": "Graduate with a pre-approval and a plan.",
     "zoomSecret": "ZOOM_GRADUATION"
   },
   "_liveQA_note": "Fill in date as YYYY-MM-DD and time/endTime as Calgary time, e.g. \"19:00\". Until a date is set, the week shows with 'Exact day and time coming soon'. The members hub shows the next Q&A whose day or week hasn't ended yet, plus graduation as its own highlighted event, and offers an 'Add to calendar' file once the date, time and Zoom link are all set. Zoom links include the meeting passcode, so they are NOT kept in this public file: each event's link is a GitHub Actions secret named in zoomSecret (ZOOM_SESSION_1, ZOOM_SESSION_2, ZOOM_SESSION_3, ZOOM_GRADUATION). It is added only inside the password-protected members hub when the site is built. zoomUrl above stays null.",

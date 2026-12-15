@@ -481,8 +481,8 @@ ${SHARE_SCRIPT}`,
       <div class="qa-card qa-grad">
         <span class="eyebrow">Graduation · End of June</span>
         <h2>${g.label}</h2>
-        <p class="when">${eventWhen(g)}</p>
         <p>${g.text}</p>
+        ${g.date && g.time ? `<p class="when">${eventWhen(g)}</p>` : ""}
         <div class="actions">${icsLink(g)}</div>
       </div>
     </div>
