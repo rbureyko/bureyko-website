@@ -464,7 +464,7 @@ ${SHARE_SCRIPT}`,
   <div class="wrap">
     <h2 class="hub-title">Session 1: ${s1.name} · ${s1.months} · “${s1.question}”</h2>
     ${S.videos.session1Intro && S.videos.session1Intro.page
-      ? `<a class="btn btn-line session-video-link" href="${u(S.videos.session1Intro.page)}">▶ Watch Robin's Session 1 intro${S.videos.session1Intro.length ? ` (${S.videos.session1Intro.length})` : ""}</a>`
+      ? `<a class="btn btn-line session-video-link" href="${u(S.videos.session1Intro.page)}">▶ Watch the Session 1 welcome${S.videos.session1Intro.length ? ` (${S.videos.session1Intro.length})` : ""}</a>`
       : `<div class="session-intro-video">${video(S.videos.session1Intro, "Session 1 intro")}</div>`}
 
     <p class="tip-preview-note" id="tipPreviewNote" hidden>Preview mode: every tip is showing, including ones that aren't released yet.</p>
