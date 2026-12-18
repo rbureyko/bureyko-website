@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild every morning at about 6:07 a.m. Calgary time (13:07 UTC; 7:07 a.m. in summer), so posts and
+  # anything else with a date (blog posts, the next live Q&A) go live on their day without anyone pushing.
+  schedule:
+    - cron: "7 13 * * *"
 permissions:
   contents: read
   pages: write

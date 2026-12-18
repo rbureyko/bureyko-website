@@ -1021,7 +1021,7 @@ ${contactBand({ title: "Have a question we haven't covered?", text: "Ask us dire
         headline: p.title,
         description: p.description,
         datePublished: p.date,
-        dateModified: p.date,
+        dateModified: p.lastVerified || p.date,
         image: SITE.url + "/assets/blog/" + p.slug + ".png",
         author: { "@type": "Person", name: p.author, jobTitle: p.authorTitle },
         publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: SITE.url + "/assets/bureyko-square.svg" } },

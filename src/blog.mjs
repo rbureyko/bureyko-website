@@ -37,6 +37,10 @@ export const hubOrder = (slug) => {
   return i === -1 ? 999 : i;
 };
 
+// BUILD_DATE=YYYY-MM-DD builds the site as of that day (for checking scheduled posts); normally it's today.
+const todayInCalgary = () => process.env.BUILD_DATE ||
+  new Intl.DateTimeFormat("en-CA", { timeZone: "America/Edmonton", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+
 export function loadPosts({ includeDrafts = false } = {}) {
   return fs
     .readdirSync(DIR)
@@ -62,14 +66,18 @@ export function loadPosts({ includeDrafts = false } = {}) {
         authorTitle: d.authorTitle || "",
         company: d.company || "Bureyko Mortgage Partners",
         lastReviewed: d.lastReviewed || "",
+        lastVerified: d.lastVerified || "",
         keywords: Array.isArray(d.keywords) ? d.keywords : [],
         related: Array.isArray(d.related) ? d.related : [],
         draft: d.draft === true,
         md: fillTokens(m[2], f),
       };
     })
-    .filter((p) => includeDrafts || !p.draft)
-    .sort((a, b) => a.order - b.order);
+    // A post goes live on its date (Calgary time): drafts and future-dated posts only appear in preview builds.
+    // The site rebuilds every morning (.github/workflows/deploy.yml), so a dated post appears that day on its own.
+    .filter((p) => includeDrafts || (!p.draft && !(p.date > todayInCalgary())))
+    // Newest first; posts with the same date keep their set order
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.order - b.order);
 }
 
 // Markdown -> HTML, with the site's link rules:
@@ -81,6 +89,6 @@ export function renderPost(md, u) {
   );
   html = html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, "</table></div>");
   // The closing italic line is the legal disclaimer
-  html = html.replace(/<p><em>([^]*?)<\/em><\/p>\s*$/, '<p class="post-disclaimer"><em>$1</em></p>\n');
+  html = html.replace(/<p><em>((?:(?!<\/em>)[^])*?)<\/em><\/p>(\s*(?:<h2[^>]*>Sources<\/h2>[^]*)?)$/, '<p class="post-disclaimer"><em>$1</em></p>$2');
   return html;
 }
