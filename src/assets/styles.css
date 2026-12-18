@@ -547,3 +547,18 @@ a.card:hover{background:var(--mist)}
 /* Members hub: the session's welcome video, playable right in the page */
 .session-video{margin:0 0 28px}
 .session-video video{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:9/16;border-radius:14px;background:#000}
+/* Session 1 tip pages and tip cards: wide (16:9) videos stored on the site */
+.tip-page{display:grid;gap:18px;justify-items:start}
+.tip-page h1{font-size:clamp(1.8rem,5vw,2.5rem);margin:0}
+.tip-page video.wide,.tip-video-wide video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#000}
+.tip-steps{width:100%;background:var(--mist);border:1px solid var(--sky);border-radius:12px;padding:20px 22px}
+.tip-steps h2{font-size:1.25rem;margin:0 0 10px;color:var(--blue)}
+.tip-steps ol{margin:0;padding-left:1.3em;display:grid;gap:10px}
+.tip-steps a{color:var(--blue);font-weight:600;overflow-wrap:anywhere}
+.tip-steps .small{font-size:.9rem}
+.tip-steps p.small{margin:14px 0 0}
+.tip-page .btn{min-height:48px;white-space:normal}
+.tip-page .back-link{margin:0}
+.tip-page .fine{margin:0}
+.tip-video-wide{margin:4px 0 0}
+.tip-page-link{font-weight:600;color:var(--blue)}

@@ -43,7 +43,8 @@ const comingLabel = (iso) =>
   "Coming " + new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }).replace(",", "");
 // A Session 1 tip card. Everything is in the (encrypted) page; the browser decides what to show based on
 // today's date in Calgary, so cards unlock on their own without a rebuild (see TIP_SCRIPT).
-const tipCard = (tip, u) => `<article class="card tip-card" data-release="${tip.releaseDate}" data-video="${ytId(tip.videoUrl) || ""}" data-title="${tip.title.replace(/"/g, "&quot;")}" data-number="${tip.number}">
+const tipCard = (tip, u, a) => `<article class="card tip-card" data-release="${tip.releaseDate}" data-video="${ytId(tip.videoUrl) || ""}" data-title="${tip.title.replace(/"/g, "&quot;")}" data-number="${tip.number}"${
+  tip.page ? ` data-mp4="${a(tip.page.file)}" data-poster="${a(tip.page.poster)}" data-page="${u(tip.page.route)}"` : ""}>
   <span class="tip-num">Tip ${tip.number}</span>
   <h3>${tip.title}</h3>
   <p class="tip-coming">${comingLabel(tip.releaseDate)}</p>
@@ -63,7 +64,15 @@ const TIP_SCRIPT = `<script>
     card.querySelector(".tip-coming").hidden = true;
     card.querySelector(".tip-body").hidden = false;
     const slot = card.querySelector(".tip-video-slot");
-    if (card.dataset.video) {
+    if (card.dataset.mp4) {
+      // On-site wide video (16:9), plus a link to the tip's own page with the week's steps
+      slot.innerHTML = '<div class="tip-video-wide"><video controls playsinline preload="none"></video></div><a class="text-link tip-page-link"></a>';
+      const v = slot.querySelector("video");
+      v.poster = card.dataset.poster; v.src = card.dataset.mp4;
+      v.setAttribute("aria-label", "Tip " + card.dataset.number + " video: " + card.dataset.title);
+      const l = slot.querySelector(".tip-page-link");
+      l.href = card.dataset.page; l.textContent = "Open Tip " + card.dataset.number + " with this week's steps →";
+    } else if (card.dataset.video) {
       slot.innerHTML = '<div class="tip-video"><iframe loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
       const f = slot.querySelector("iframe");
       f.title = "Tip " + card.dataset.number + " video: " + card.dataset.title;
@@ -89,8 +98,8 @@ const loginSheet = () => `<dialog class="login-sheet" id="loginSheet" aria-label
   </div>
 </dialog>`;
 
-// A vertical program video stored on this site (plays inline on phones, never on its own)
-const mp4 = (a, file, poster) => `<video controls playsinline preload="metadata" poster="${a(poster)}" width="720" height="1280">
+// A program video stored on this site (plays inline on phones, never on its own). Vertical (9:16) unless wide.
+const mp4 = (a, file, poster, wide = false) => `<video controls playsinline preload="metadata" poster="${a(poster)}" ${wide ? 'width="1280" height="720" class="wide"' : 'width="720" height="1280"'}>
       <source src="${a(file)}" type="video/mp4">
       Your browser can't play this video. <a href="${a(file)}">Download it here.</a>
     </video>`;
@@ -468,7 +477,7 @@ ${SHARE_SCRIPT}`,
       : `<div class="session-intro-video">${video(S.videos.session1Intro, "Session 1 intro")}</div>`}
 
     <p class="tip-preview-note" id="tipPreviewNote" hidden>Preview mode: every tip is showing, including ones that aren't released yet.</p>
-    <div class="tip-grid">${S.session1Tips.map((tip) => tipCard(tip, u)).join("")}</div>
+    <div class="tip-grid">${S.session1Tips.map((tip) => tipCard(tip, u, a)).join("")}</div>
 
     <div class="qa-row">
       ${q ? `<div class="qa-card">
@@ -547,13 +556,14 @@ ${SHARE_SCRIPT}
   });
 
   // Session 1 video (members only; linked from the Jan 5 email and the members hub)
+  // "Wednesday, February 17, 7:00 pm MT" for the first live Q&A (from content.json), or null if not set
+  const qa = S.liveQA[0];
+  const qaWhen = qa.date && qa.time
+    ? new Date(qa.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + ", " +
+      (() => { const [h, m] = qa.time.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"} MT`; })()
+    : null;
   const s1v = S.videos.session1Intro;
   if (s1v && s1v.page) {
-    const qa = S.liveQA[0];
-    const qaWhen = qa.date && qa.time
-      ? new Date(qa.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + ", " +
-        (() => { const [h, m] = qa.time.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"} MT`; })()
-      : null;
     list.push({
       route: s1v.page.replace(/^\/break-up-with-renting/, BASE),
       title: "Session 1 Video: Credit Glow-Up",
@@ -568,6 +578,37 @@ ${SHARE_SCRIPT}
     ${mp4(a, s1v.file, s1v.poster)}
     <a class="btn btn-orange" href="${u(MEMBERS + "/")}">Back to your members area ${arrow}</a>
     <p>${qaWhen ? `Live Q&amp;A: ${qaWhen}. ` : ""}Questions? Text Robin at <a class="text-link" href="sms:${SITE.robin.tel}">${SITE.robin.phone}</a>.</p>
+    <p class="fine">General information, not financial advice.</p>
+  </div>
+</section>`,
+    });
+  }
+
+  // Session 1 tip pages (members only; each linked from that tip's email and its card on the members hub).
+  // Wide 16:9 videos. Text and file names live in content.json (session1Tips[].page).
+  for (const tip of S.session1Tips.filter((t) => t.page)) {
+    const P = tip.page;
+    if (P.note.includes("{qa1}") && !qaWhen) throw new Error(`Tip ${tip.number} note needs the first live Q&A date`);
+    list.push({
+      route: P.route.replace(/^\/break-up-with-renting/, BASE),
+      title: `Tip ${tip.number}: ${P.title}`,
+      description: `Session 1, Tip ${tip.number}: ${P.title}.`,
+      noindex: true,
+      robots: "noindex, nofollow",
+      protect: true,
+      body: ({ u, a }) => `
+<section class="band">
+  <div class="wrap narrow tip-page">
+    <span class="eyebrow">Session 1 · ${S.sessions[0].name} · Tip ${tip.number}</span>
+    <h1>${P.title}</h1>
+    ${mp4(a, P.file, P.poster, true)}
+    <div class="tip-steps">
+      <h2>${P.stepsHeading}</h2>
+      <ol>${P.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
+      ${P.note ? `<p class="small">${P.note.replace("{qa1}", qaWhen)}</p>` : ""}
+    </div>
+    <a class="btn btn-orange" href="${u(tip.toolLink)}">${P.buttonLabel} ${arrow}</a>
+    <a class="back-link" href="${u(MEMBERS + "/")}">← Back to your members area</a>
     <p class="fine">General information, not financial advice.</p>
   </div>
 </section>`,

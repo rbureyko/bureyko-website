@@ -102,7 +102,7 @@
       ]
     }
   ],
-  "_session1Tips_note": "One card per Session 1 message from Robin. Cards unlock on their own on releaseDate (Calgary time). Paste an unlisted YouTube link (vertical video) into videoUrl; leave it empty to show 'Video coming soon'. Add ?preview=all to the members hub address to see every card early.",
+  "_session1Tips_note": "One card per Session 1 message from Robin. Cards unlock on their own on releaseDate (Calgary time). A tip with a 'page' gets its own members page at page.route (wide 16:9 video stored on this site, with a random file name, plus the steps box and the button to toolLink), and its card plays the same video and links to that page. {qa1} in page.note becomes the first live Q&A's date and time. Without a page, paste an unlisted YouTube link into videoUrl, or leave it empty to show 'Video coming soon'. Add ?preview=all to the members hub address to see every card early.",
   "session1Tips": [
     {
       "number": 1,
@@ -129,7 +129,22 @@
       ],
       "videoUrl": "",
       "toolLabel": "Open the Credit Report Decoder",
-      "toolLink": "/break-up-with-renting/members/credit-decoder"
+      "toolLink": "/break-up-with-renting/members/credit-decoder",
+      "page": {
+        "route": "/break-up-with-renting/members/tip-2",
+        "file": "video/tip-2-5df8adb9ad.mp4",
+        "poster": "video/tip-2-5df8adb9ad-poster.jpg",
+        "length": "0:54",
+        "title": "Read Your Report Like a Lender",
+        "stepsHeading": "Your step this week",
+        "steps": [
+          "<strong>Get your free credit reports</strong> (checking your own report doesn't hurt your score):<br><a href=\"https://www.equifax.ca/personal/education/credit-report/articles/-/learn/how-to-get-a-free-credit-report/\" target=\"_blank\" rel=\"noopener\">Equifax free credit report</a><br><a href=\"https://www.transunion.ca/product/consumer-disclosure\" target=\"_blank\" rel=\"noopener\">TransUnion free consumer disclosure</a><br><span class=\"small\">Skip any paid monitoring offers. The free report is all you need.</span>",
+          "<strong>Open the Credit Report Decoder</strong> and read your report the way a lender does: late payments, your balances against your limits, and anything that isn't yours.",
+          "<strong>Found a mistake?</strong> Disputing it with the credit bureau is free."
+        ],
+        "note": "",
+        "buttonLabel": "Open the Credit Report Decoder"
+      }
     },
     {
       "number": 3,
@@ -142,7 +157,22 @@
       ],
       "videoUrl": "",
       "toolLabel": "Open the Budget Tracker",
-      "toolLink": "/break-up-with-renting/members/budget"
+      "toolLink": "/break-up-with-renting/members/budget",
+      "page": {
+        "route": "/break-up-with-renting/members/tip-3",
+        "file": "video/tip-3-f634f937b7.mp4",
+        "poster": "video/tip-3-f634f937b7-poster.jpg",
+        "length": "1:05",
+        "title": "Your First Budget: The 10-Minute Version",
+        "stepsHeading": "Your 10 minutes this week",
+        "steps": [
+          "<strong>Write down what actually came in last month.</strong> Not what you think you make: what landed in your bank account.",
+          "<strong>Grab your bank and credit card statements</strong> and drop every charge into the Monthly Budget Tracker. Every coffee, every subscription, every delivery order.",
+          "<strong>Find one leak.</strong> Just one. Move that amount to a separate savings account every payday."
+        ],
+        "note": "Your numbers stay on your phone or computer unless you choose to send them to Robin.",
+        "buttonLabel": "Open the Monthly Budget Tracker"
+      }
     },
     {
       "number": 4,
@@ -156,7 +186,23 @@
       ],
       "videoUrl": "",
       "toolLabel": "Open the Debt Payoff Planner",
-      "toolLink": "/break-up-with-renting/members/debt-payoff"
+      "toolLink": "/break-up-with-renting/members/debt-payoff",
+      "page": {
+        "route": "/break-up-with-renting/members/tip-4",
+        "file": "video/tip-4-222e58e845.mp4",
+        "poster": "video/tip-4-222e58e845-poster.jpg",
+        "length": "0:45",
+        "title": "Debt Triage: What to Pay First",
+        "stepsHeading": "Your order of attack",
+        "steps": [
+          "<strong>Stop adding new debt.</strong> No new car loans, no new financing on a shiny new phone. Just stop digging.",
+          "<strong>Anything late or in collections goes first.</strong> That's what's hurting your credit most right now.",
+          "<strong>Then go after the debt with the highest interest rate.</strong> Usually that's your credit cards.",
+          "<strong>Through it all,</strong> make the minimum payment on everything else, always on time."
+        ],
+        "note": "Bring your questions to our first live Q&amp;A: <strong>{qa1}</strong>, on Zoom or in person.",
+        "buttonLabel": "Open the Debt Payoff Planner"
+      }
     }
   ],
   "session1Extras": {
