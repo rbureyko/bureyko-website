@@ -102,7 +102,7 @@
       ]
     }
   ],
-  "_session1Tips_note": "One card per Session 1 message from Robin. Cards unlock on their own on releaseDate (Calgary time). A tip with a 'page' gets its own members page at page.route (wide 16:9 video stored on this site, with a random file name, plus the steps box and the button to toolLink), and its card plays the same video and links to that page. {qa1} in page.note becomes the first live Q&A's date and time. Without a page, paste an unlisted YouTube link into videoUrl, or leave it empty to show 'Video coming soon'. Add ?preview=all to the members hub address to see every card early.",
+  "_session1Tips_note": "One card per Session 1 message from Robin. Cards unlock on their own on releaseDate (Calgary time). A tip with a 'page' gets its own members page at page.route (wide 16:9 video stored on this site, with a random file name, plus the steps box and the button to toolLink), and its card plays the same video and links to that page. {qa1} in page.note becomes the first live Q&A's date and time. Without a page, paste an unlisted YouTube link into videoUrl, or leave it empty to show 'Video coming soon'. Add ?preview=all to the members hub address to see every card early. {scorecard} in a step becomes the members scorecard link. An empty buttonLabel means the page has no orange tool button (the card keeps toolLabel/toolLink).",
   "session1Tips": [
     {
       "number": 1,
@@ -116,7 +116,22 @@
       ],
       "videoUrl": "",
       "toolLabel": "Take the scorecard",
-      "toolLink": "/break-up-with-renting/members/scorecard"
+      "toolLink": "/break-up-with-renting/members/scorecard",
+      "page": {
+        "route": "/break-up-with-renting/members/tip-1",
+        "file": "video/tip-1-21a43e57f3.mp4?v=20261220",
+        "poster": "video/tip-1-21a43e57f3-poster.jpg?v=20261220",
+        "length": "1:55",
+        "title": "Your Credit Is Your Reputation",
+        "stepsHeading": "Your one step this week: make a list",
+        "steps": [
+          "<strong>Write down everything you think will show up on your credit report:</strong> credit cards, car loan, student loan, phone plan, buy now, pay later accounts. Anything you think will be on there.",
+          "<strong>Keep the list.</strong> In two weeks (Tip 2), Robin walks you through pulling your free credit report so you can check it against your list and make sure it's all correct.",
+          "<strong>Look back at your <a href=\"{scorecard}\">Mortgage-Ready Scorecard</a> results.</strong> If credit is one of your focus areas, this is where you start."
+        ],
+        "note": "The three things that build your credit reputation: pay on time, keep your balances low, and give it time.",
+        "buttonLabel": ""
+      }
     },
     {
       "number": 2,

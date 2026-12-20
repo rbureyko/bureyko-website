@@ -605,10 +605,10 @@ ${SHARE_SCRIPT}
     ${mp4(a, P.file, P.poster, true)}
     <div class="tip-steps">
       <h2>${P.stepsHeading}</h2>
-      <ol>${P.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
+      <ol>${P.steps.map((s) => `<li>${s.replace("{scorecard}", u(MEMBERS + "/scorecard"))}</li>`).join("")}</ol>
       ${P.note ? `<p class="small">${P.note.replace("{qa1}", qaWhen)}</p>` : ""}
     </div>
-    <a class="btn btn-orange" href="${u(tip.toolLink)}">${P.buttonLabel} ${arrow}</a>
+    ${P.buttonLabel ? `<a class="btn btn-orange" href="${u(tip.toolLink)}">${P.buttonLabel} ${arrow}</a>` : ""}
     <a class="back-link" href="${u(MEMBERS + "/")}">← Back to your members area</a>
     <p class="fine">General information, not financial advice.</p>
   </div>
