@@ -562,3 +562,6 @@ a.card:hover{background:var(--mist)}
 .tip-page .fine{margin:0}
 .tip-video-wide{margin:4px 0 0}
 .tip-page-link{font-weight:600;color:var(--blue)}
+/* Wide (16:9) versions of the Session 1 welcome video: its own page and the members hub */
+.welcome-video video.wide{max-width:none;aspect-ratio:16/9;border-radius:12px}
+.session-video video.wide{max-width:720px;aspect-ratio:16/9;border-radius:12px}

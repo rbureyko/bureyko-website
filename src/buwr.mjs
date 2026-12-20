@@ -473,7 +473,7 @@ ${SHARE_SCRIPT}`,
   <div class="wrap">
     <h2 class="hub-title">Session 1: ${s1.name} · ${s1.months} · “${s1.question}”</h2>
     ${S.videos.session1Intro && S.videos.session1Intro.page
-      ? `<div class="session-video">${mp4(a, S.videos.session1Intro.file, S.videos.session1Intro.poster)}</div>`
+      ? `<div class="session-video">${mp4(a, S.videos.session1Intro.file, S.videos.session1Intro.poster, !!S.videos.session1Intro.wide)}</div>`
       : `<div class="session-intro-video">${video(S.videos.session1Intro, "Session 1 intro")}</div>`}
 
     <p class="tip-preview-note" id="tipPreviewNote" hidden>Preview mode: every tip is showing, including ones that aren't released yet.</p>
@@ -569,13 +569,14 @@ ${SHARE_SCRIPT}
       title: "Session 1 Video: Credit Glow-Up",
       description: "Robin's Session 1 intro: Credit Glow-Up.",
       noindex: true,
+      robots: "noindex, nofollow",
       protect: true,
       body: ({ u, a }) => `
 <section class="band">
   <div class="wrap narrow welcome-video">
     <span class="eyebrow">Session 1 · ${S.sessions[0].months}</span>
     <h1>${S.sessions[0].name}</h1>
-    ${mp4(a, s1v.file, s1v.poster)}
+    ${mp4(a, s1v.file, s1v.poster, !!s1v.wide)}
     <a class="btn btn-orange" href="${u(MEMBERS + "/")}">Back to your members area ${arrow}</a>
     <p>${qaWhen ? `Live Q&amp;A: ${qaWhen}. ` : ""}Questions? Text Robin at <a class="text-link" href="sms:${SITE.robin.tel}">${SITE.robin.phone}</a>.</p>
     <p class="fine">General information, not financial advice.</p>

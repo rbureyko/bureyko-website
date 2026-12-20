@@ -265,13 +265,14 @@
   },
   "_liveQA_note": "Fill in date as YYYY-MM-DD and time/endTime as Calgary time, e.g. \"19:00\". Until a date is set, the week shows with 'Exact day and time coming soon'. The members hub shows the next Q&A whose day or week hasn't ended yet, plus graduation as its own highlighted event, and offers an 'Add to calendar' file once the date, time and Zoom link are all set. Zoom links include the meeting passcode, so they are NOT kept in this public file: each event's link is a GitHub Actions secret named in zoomSecret (ZOOM_SESSION_1, ZOOM_SESSION_2, ZOOM_SESSION_3, ZOOM_GRADUATION). It is added only inside the password-protected members hub when the site is built. zoomUrl above stays null.",
   "videos": {
-    "_note": "Paste the YouTube link (unlisted is fine for members videos). null shows 'Video coming soon'. Session intros hosted on this site are an object: page (the members page that plays it), file and poster (in src/assets/video/, with a random name so the file's address is hard to guess) and length.",
+    "_note": "Paste the YouTube link (unlisted is fine for members videos). null shows 'Video coming soon'. Session intros hosted on this site are an object: page (the members page that plays it), file and poster (in src/assets/video/, with a random name so the file's address is hard to guess) and length. Add \"wide\": true for a 16:9 video (the default is vertical 9:16). Bump ?v= on file and poster whenever a video is replaced, so phones don't play the old one.",
     "welcome": null,
     "session1Intro": {
       "page": "/break-up-with-renting/members/session-1-video",
-      "file": "video/session-1-5de83921dd.mp4?v=20261215",
-      "poster": "video/session-1-5de83921dd-poster.jpg",
-      "length": "0:50"
+      "file": "video/session-1-5de83921dd.mp4?v=20261220",
+      "poster": "video/session-1-5de83921dd-poster.jpg?v=20261220",
+      "length": "0:58",
+      "wide": true
     },
     "session2Intro": null,
     "session3Intro": null,
