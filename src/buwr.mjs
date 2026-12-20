@@ -39,6 +39,8 @@ const people = (a) => `<div class="buwr-people">
   <figure><div class="portrait"><img src="${a("photos/robin.jpg")}" alt="Robin Bureyko" width="260" height="300"></div><figcaption><strong>Robin Bureyko</strong><span>Mortgage Professional</span></figcaption></figure>
   <figure><div class="portrait"><img src="${a("photos/sherri.jpg")}" alt="Sherri Bureyko" width="260" height="300"></div><figcaption><strong>Sherri Bureyko</strong><span>Mortgage Professional</span></figcaption></figure>
 </div>`;
+// Today in Calgary when the site is built (BUILD_DATE=YYYY-MM-DD overrides it for checking); the site rebuilds every morning
+const TODAY = process.env.BUILD_DATE || new Intl.DateTimeFormat("en-CA", { timeZone: "America/Edmonton", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 // "Coming Tue Jan 19" (short weekday, short month, day), from a YYYY-MM-DD date
 const comingLabel = (iso) =>
   "Coming " + new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }).replace(",", "");
@@ -399,7 +401,7 @@ export function buwrPages() {
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Six months at a glance</span><h2>Four sessions, ${S.programDates}.</h2><p>One session for each thing a lender looks at, ending with graduation in June.</p></div>
     <ol class="buwr-sessions">
-      ${S.sessions.map((s) => `<li><span class="when">Session ${s.number} · ${s.months}</span><h3>${s.name}</h3><p class="session-q">“${s.question}”</p><ul>${s.covers.map((c) => `<li>${c}</li>`).join("")}</ul></li>`).join("")}
+      ${S.sessions.map((s) => `<li><span class="when">Session ${s.number} · ${s.months}</span><h3>${s.name}</h3><p class="session-q">“${s.question}”</p><ul>${s.covers.map((c) => `<li>${c}</li>`).join("")}</ul>${s.guests ? `<p class="session-guests">Plus ${s.guests}.</p>` : ""}</li>`).join("")}
     </ol>
   </div>
 </section>
@@ -413,7 +415,7 @@ export function buwrPages() {
     </figure>
     <div class="buwr-locked">
       ${TOOLS.map((t) => `<div class="card">${lock}<h3>${t.title}</h3><p>${t.blurb}</p><span class="members-only">Members only</span></div>`).join("")}
-      <div class="card">${lock}<h3>More every session</h3><p>New tools each session, plus "Questions to ask" scripts for lenders, realtors, inspectors, condo boards and lawyers.</p><span class="members-only">Members only</span></div>
+      <div class="card">${lock}<h3>More every session</h3><p>New tools each session, plus "Questions to ask" scripts for lenders, realtors, inspectors, condo boards, insurance brokers and lawyers.</p><span class="members-only">Members only</span></div>
       <div class="card">${lock}<h3>Live Q&amp;As and graduation</h3><p>A live Q&amp;A every session plus a June graduation. Catch the recording if you miss one.</p><span class="members-only">Members only</span></div>
     </div>
     <div class="member-login-row"><p>Already a member?</p>${memberBtn(u)}</div>
@@ -566,7 +568,7 @@ ${SHARE_SCRIPT}`,
         <p class="fine">${venue}</p>
       </div>` : ""}
       <div class="qa-card qa-grad">
-        <span class="eyebrow">Graduation · End of June</span>
+        <span class="eyebrow">Graduation${g.eyebrow ? " · " + g.eyebrow : ""}</span>
         <h2>${g.label}</h2>
         <p>${g.text}</p>
         ${g.date && g.time ? `<p class="when">${eventWhen(g)}</p>` : ""}
@@ -594,7 +596,7 @@ ${SHARE_SCRIPT}
   <div class="wrap">
     <h2 class="hub-title">Coming up</h2>
     <div class="cards">
-      ${S.sessions.slice(1).map((s) => { const d = S.downloads["session" + s.number]; return `<div class="card"><span class="eyebrow">Session ${s.number} · ${s.months}</span><h3>${s.name}</h3><p class="session-q">“${s.question}”</p><ul class="downloads">${d.tools.map(download).join("")}</ul>${d.tools.every((t) => t.url) ? "" : `<span class="soon">Coming soon</span>`}</div>`; }).join("")}
+      ${S.sessions.slice(1).map((s) => { const d = S.downloads["session" + s.number]; return `<div class="card"><span class="eyebrow">Session ${s.number} · ${s.months}</span><h3>${s.name}</h3><p class="session-q">“${s.question}”</p><ul class="downloads">${d.tools.map(download).join("")}</ul>${s.guests ? `<p class="session-guests">Plus: ${s.guests}.</p>` : ""}${d.tools.every((t) => t.url) ? "" : `<span class="soon">Coming soon</span>`}</div>`; }).join("")}
       ${(() => { const q = S.downloads.questionsToAsk; const ready = q.scripts.some((x) => x.url); return `<div class="card"><span class="eyebrow">Sessions 3 and 4</span><h3>${q.title}</h3><p>${q.intro}</p><ul class="who-list">${q.scripts.map((x) => `<li>${x.url ? `<a href="${x.url}" ${ext}>${x.who} ↗</a>` : x.who}</li>`).join("")}</ul>${ready ? "" : `<span class="soon">Coming soon</span>`}</div>`; })()}
     </div>
   </div>
@@ -608,7 +610,13 @@ ${SHARE_SCRIPT}
       ${[1, 2, 3].filter((n) => S.videos["qa" + n + "Recording"]).map((n) => `<div><h3>Session ${n} live Q&amp;A recording</h3>${video(S.videos["qa" + n + "Recording"], "Session " + n + " live Q&A recording")}</div>`).join("")}
       ${S.videos.graduationRecording ? `<div><h3>Graduation recording</h3>${video(S.videos.graduationRecording, "Graduation recording")}</div>` : ""}
     </div>
-    <p class="fine">Session intros, Q&amp;A recordings and the graduation recording appear here after each one.</p>
+    ${(S.guestInterviews || []).length ? `<h3 class="session-sub">Session 4 guest interviews</h3>
+    <div class="guest-grid">${S.guestInterviews.map((gi) => {
+      const ready = gi.video && gi.releaseDate <= TODAY;
+      const body = !ready ? `<p class="guest-when">${comingLabel(gi.releaseDate).replace("Coming ", "")}</p><span class="soon">Coming soon</span>`
+        : typeof gi.video === "string" ? video(gi.video, gi.title) : mp4(a, gi.video.file, gi.video.poster, !!gi.video.wide);
+      return `<div class="card guest-card"><h4>${gi.title}</h4>${body}</div>`; }).join("")}</div>` : ""}
+    <p class="fine">Session intros, guest interviews, Q&amp;A recordings and the graduation recording appear here as each one is ready.</p>
   </div>
 </section>
 

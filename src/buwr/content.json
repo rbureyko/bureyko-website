@@ -98,9 +98,10 @@
         "Realtor tips",
         "Inspections and appraisals",
         "Alberta closing costs",
-        "Insurance",
+        "Home insurance",
         "Graduation with a pre-approval"
-      ]
+      ],
+      "guests": "video interviews with a Calgary realtor, home insurance broker and real estate lawyer"
     }
   ],
   "_session1Tips_note": "One card per Session 1 message from Robin. Cards unlock on their own on releaseDate (Calgary time). A tip with a 'page' gets its own members page at page.route (wide 16:9 video stored on this site, with a random file name, plus the steps box and the button to toolLink), and its card plays the same video and links to that page. {qa1} in page.note becomes the first live Q&A's date and time. Without a page, paste an unlisted YouTube link into videoUrl, or leave it empty to show 'Video coming soon'. Add ?preview=all to the members hub address to see every card early. {scorecard} in a step becomes the members scorecard link. An empty buttonLabel means the page has no orange tool button (the card keeps toolLabel/toolLink).",
@@ -271,13 +272,14 @@
   ],
   "graduation": {
     "label": "Graduation",
-    "week": "June 21–25 or June 28–30, 2027",
+    "week": "June 28–30, 2027",
     "endsOn": "2027-06-30",
     "date": null,
     "time": null,
     "endTime": null,
     "text": "Graduate with a pre-approval and a plan.",
-    "zoomSecret": "ZOOM_GRADUATION"
+    "zoomSecret": "ZOOM_GRADUATION",
+    "eyebrow": "Week of June 28"
   },
   "_liveQA_note": "Fill in date as YYYY-MM-DD and time/endTime as Calgary time, e.g. \"19:00\". Until a date is set, the week shows with 'Exact day and time coming soon'. The members hub shows the next Q&A whose day or week hasn't ended yet, plus graduation as its own highlighted event, and offers an 'Add to calendar' file once the date, time and Zoom link are all set. Zoom links include the meeting passcode, so they are NOT kept in this public file: each event's link is a GitHub Actions secret named in zoomSecret (ZOOM_SESSION_1, ZOOM_SESSION_2, ZOOM_SESSION_3, ZOOM_GRADUATION). It is added only inside the password-protected members hub when the site is built. zoomUrl above stays null.",
   "videos": {
@@ -373,6 +375,10 @@
           "url": null
         },
         {
+          "who": "A home insurance broker",
+          "url": null
+        },
+        {
           "who": "A real estate lawyer",
           "url": null
         }
@@ -386,5 +392,26 @@
   "_surveys_note": "End-of-session feedback survey pages, at /break-up-with-renting/survey/session-N (shared as breakupwithrenting.ca/survey/session-N). List the session numbers whose survey page should exist; the heading uses that session's name from 'sessions'. Hidden (noindex, nofollow, no menus or sitemap), no password. Questions are in worker/src/survey.js. Answers are emailed to Robin and not stored.",
   "surveys": [
     1
+  ],
+  "_guestInterviews_note": "Session 4 guest video interviews (guests not named on the site until they confirm). Each slot shows on the members hub's Videos section as 'Coming soon' with its date until a video is added AND its releaseDate has passed (the site rebuilds every morning). video: an unlisted YouTube link, or a site-hosted file as {file, poster, wide} like videos.session1Intro.",
+  "guestInterviews": [
+    {
+      "session": 4,
+      "title": "Guest interview: a Calgary realtor",
+      "releaseDate": "2027-06-08",
+      "video": null
+    },
+    {
+      "session": 4,
+      "title": "Guest interview: a home insurance broker",
+      "releaseDate": "2027-06-15",
+      "video": null
+    },
+    {
+      "session": 4,
+      "title": "Guest interview: closing day with a real estate lawyer",
+      "releaseDate": "2027-06-22",
+      "video": null
+    }
   ]
 }
