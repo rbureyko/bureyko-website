@@ -11,14 +11,15 @@
     "title": "Every lender looks at four things.",
     "text": "We'll walk you through each one, then show you your real number."
   },
-  "_foundingCrew_note": "The honest deadline. cap and joinBy confirmed Dec 2; next group start (\"on October 4, 2027\", written as it reads after \"The next group starts\") confirmed Dec 7. People can keep joining after the 50th sign-up, so full stays false; if it's ever switched on, the line swaps to fullMessage.",
+  "_foundingCrew_note": "The honest deadline. cap and joinBy confirmed Dec 2; next group start (\"Tuesday, June 1, 2027\", written as it reads after \"The next group starts\"; nextGroupDate is the same date as YYYY-MM-DD) confirmed Dec 20. People can keep joining after the 50th sign-up, so full stays false; if it's ever switched on, the line swaps to fullMessage.",
   "foundingCrew": {
     "cap": 50,
     "joinBy": "2027-02-17",
     "joinByLabel": "February 17",
-    "nextGroup": "on October 4, 2027",
+    "nextGroup": "Tuesday, June 1, 2027",
     "full": false,
-    "fullMessage": "The Founding Crew is full. Sign up below and we'll let you know when the next group starts."
+    "fullMessage": "The Founding Crew is full. Sign up below and we'll let you know when the next group starts.",
+    "nextGroupDate": "2027-06-01"
   },
   "_promises_note": "Approved by Robin and Mortgage Architects compliance (Dec 7, 2026). Set approved to false to hide them.",
   "promises": {
