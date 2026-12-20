@@ -75,3 +75,18 @@ export function replyEmail(formKey, firstName) {
   }
   return null;
 }
+
+// Robin's copy of one end-of-session survey response: every question with its answer, the name (or
+// "Anonymous") and when it was sent. One question per block, so it reads well on a phone.
+export function surveyEmail(c, sent) {
+  const who = c.firstName || "Anonymous";
+  const head = `Session ${c.session}${c.sessionName ? ": " + c.sessionName : ""} survey`;
+  const all = [...c.rows, { label: "First name", value: c.firstName || "Anonymous (left blank)" }, { label: "Sent", value: sent + " (Calgary time)" }];
+  return {
+    subject: `[BUWR · Survey · Session ${c.session}] ${who}`,
+    text: [head, "", ...all.flatMap((r) => [r.label, r.value, ""]), "Nothing is saved on the website. This email is the only copy."].join("\n"),
+    html: page(`<h1 style="margin:0 0 16px;font-size:20px;color:${BLUE}">${esc(head)}</h1>` +
+      all.map((r) => `<div style="padding:10px 0;border-bottom:1px solid #D6E4F5"><p style="margin:0 0 4px;font-size:14px;font-weight:bold;color:${BLUE}">${esc(r.label)}</p><p style="margin:0;white-space:pre-wrap">${esc(r.value)}</p></div>`).join("") +
+      `<p style="margin:16px 0 0;font-size:13px">Nothing is saved on the website. This email is the only copy.</p>`),
+  };
+}

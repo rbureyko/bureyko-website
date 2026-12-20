@@ -5,8 +5,10 @@
 //
 // It also handles the website's own forms (forms.js) at /form: each submission emails Robin a
 // notification and sends the person their reply (replies.js), both through Resend.
+// And the end-of-session survey (survey.js) at /survey: each response is emailed to Robin only.
 import { SITE_FORMS, checkSubmission } from "./forms.js";
-import { notifyEmail, replyEmail } from "./replies.js";
+import { notifyEmail, replyEmail, surveyEmail } from "./replies.js";
+import { checkSurvey } from "./survey.js";
 
 const TOOLS = {
   scorecard: { name: "Mortgage-Ready Scorecard", subject: "Scorecard", tip: "Retake the scorecard in June, before graduation, to see how far you've come.", members: true },
@@ -150,6 +152,24 @@ async function handleForm(p, env, headers) {
   return res.ok ? json(200, { ok: true }, headers) : json(502, { ok: false }, headers);
 }
 
+// An end-of-session survey response: check it, then email it to Robin. Only the session, time and
+// whether it sent are logged, never the answers or the name.
+async function handleSurvey(p, env, headers) {
+  if (p.website) return json(200, { ok: true }, headers); // spam trap filled in: act as if sent, send nothing
+  if (typeof p.t === "number" && p.t < 2500) return json(200, { ok: true }, headers); // faster than a person can: a bot
+  const c = checkSurvey(p);
+  if (!c.ok) return json(400, { ok: false, error: c.error }, headers);
+  const sent = new Date().toLocaleString("en-CA", { timeZone: "America/Edmonton", dateStyle: "medium", timeStyle: "short" });
+  const mail = surveyEmail(c, sent);
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: `Break Up With Renting <${env.ROBIN_EMAIL}>`, to: [env.ROBIN_EMAIL], ...mail }),
+  });
+  console.log(JSON.stringify({ survey: c.session, at: new Date().toISOString(), sent: res.ok, status: res.status }));
+  return res.ok ? json(200, { ok: true }, headers) : json(502, { ok: false }, headers);
+}
+
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
@@ -171,6 +191,7 @@ export default {
     } catch (e) { return json(400, { ok: false }, headers); }
     if (!p || typeof p !== "object") return json(400, { ok: false }, headers);
     if (path === "/form") return handleForm(p, env, headers);
+    if (path === "/survey") return handleSurvey(p, env, headers);
     if (p.website) return json(200, { ok: true }, headers); // spam trap filled in: act as if sent, send nothing
     if (!TOOLS[p.tool] || !oneLine(p.firstName, 60) || !EMAIL_RE.test(clip(p.email, 254))) return json(400, { ok: false, error: "invalid" }, headers);
 
