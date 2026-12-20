@@ -6,6 +6,7 @@ import path from "node:path";
 import { SITE } from "./content.mjs";
 import { loginForm, loginScript } from "./protect.mjs";
 import { siteForm, SITE_FORM_SCRIPT } from "./siteforms.mjs";
+import { SURVEY } from "../worker/src/survey.js";
 
 const DIR = path.join(path.dirname(new URL(import.meta.url).pathname), "buwr");
 export const BUWR = JSON.parse(fs.readFileSync(path.join(DIR, "content.json"), "utf8"));
@@ -248,6 +249,83 @@ const download = (d) =>
   d.url
     ? `<li><a href="${d.url}" ${ext}>${d.title} ↗</a></li>`
     : `<li><span>${d.title}</span></li>`; // one "Coming soon" per card, not per item
+
+// ---------- end-of-session survey (questions in worker/src/survey.js) ----------
+const sq = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function surveyQuestion(q, n) {
+  const req = q.required ? " required" : "";
+  const star = q.required ? ` <span class="req" aria-hidden="true">*</span>` : "";
+  const legend = `<legend><span class="sv-num">${n}.</span> ${sq(q.label)}${star}</legend>${q.hint && q.type !== "text" ? `<p class="sv-hint">${sq(q.hint)}</p>` : ""}`;
+  if (q.type === "radio")
+    return `<fieldset class="sf-field sf-choices" data-q="${q.id}">${legend}${q.options.map((o) => `<label class="sf-choice"><input type="radio" name="${q.id}" value="${sq(o)}"${req}><span>${sq(o)}</span></label>`).join("")}</fieldset>`;
+  if (q.type === "scale") {
+    const nums = Array.from({ length: q.max - q.min + 1 }, (_, i) => q.min + i);
+    return `<fieldset class="sf-field sv-scale" data-q="${q.id}">${legend}<div class="sv-scale-row">${nums.map((v) => `<label class="sv-num-choice"><input type="radio" name="${q.id}" value="${v}"${req}><span>${v}</span></label>`).join("")}</div><div class="sv-scale-ends"><span>${q.min} = ${sq(q.low)}</span><span>${q.max} = ${sq(q.high)}</span></div></fieldset>`;
+  }
+  if (q.type === "checkbox")
+    return `<fieldset class="sf-field sf-choices" data-q="${q.id}" data-required="${q.required}" data-none="${sq(q.none)}">${legend}${q.options.map((o) => `<label class="sf-choice"><input type="checkbox" name="${q.id}" value="${sq(o)}"><span>${sq(o)}</span></label>`).join("")}</fieldset>`;
+  if (q.type === "textarea")
+    return `<label class="sf-field" data-q="${q.id}"><span><span class="sv-num">${n}.</span> ${sq(q.label)}${star}</span><textarea name="${q.id}" rows="4" maxlength="${q.max}"${req}></textarea></label>`;
+  return `<label class="sf-field" data-q="${q.id}"><span><span class="sv-num">${n}.</span> ${sq(q.label)}${star}</span><input name="${q.id}" maxlength="${q.max}" autocomplete="given-name"${req}><span class="sv-hint">${sq(q.hint || "")}</span></label>`;
+}
+const SURVEY_SCRIPT = `<script>
+(() => {
+  const form = document.getElementById("survey"); if (!form) return;
+  const URL_ = ${JSON.stringify(BUWR.sendToRobinUrl + "/survey")};
+  const started = Date.now();
+  const status = form.querySelector(".sf-status"), btn = form.querySelector("button[type=submit]");
+  // "None of these" can't be ticked with anything else
+  form.querySelectorAll("fieldset[data-none]").forEach((fs) => {
+    const none = fs.dataset.none;
+    fs.addEventListener("change", (e) => {
+      if (e.target.type !== "checkbox" || !e.target.checked) return;
+      fs.querySelectorAll("input[type=checkbox]").forEach((b) => { if (e.target.value === none ? b !== e.target : b.value === none) b.checked = false; });
+    });
+  });
+  const missing = () => {
+    for (const fs of form.querySelectorAll("fieldset[data-q]")) {
+      const boxes = fs.querySelectorAll("input"), needed = fs.querySelector("input[required]") || fs.dataset.required === "true";
+      fs.classList.remove("sv-missing");
+      if (needed && ![...boxes].some((b) => b.checked)) { fs.classList.add("sv-missing"); return fs; }
+    }
+    return null;
+  };
+  form.addEventListener("change", () => { if (form.classList.contains("sf-tried")) missing(); });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    status.className = "sf-status"; status.textContent = "";
+    const gap = missing();
+    if (gap) {
+      form.classList.add("sf-tried");
+      status.textContent = "Please answer question " + gap.querySelector(".sv-num").textContent.replace(".", "") + ". Questions 1 to 4 are required.";
+      status.className = "sf-status err";
+      gap.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    const answers = {};
+    for (const el of form.elements) {
+      if (!el.name || el.name === "website") continue;
+      if (el.type === "radio") { if (el.checked) answers[el.name] = el.value; continue; }
+      if (el.type === "checkbox") { answers[el.name] = answers[el.name] || []; if (el.checked) answers[el.name].push(el.value); continue; }
+      answers[el.name] = el.value.trim();
+    }
+    btn.disabled = true; const label = btn.textContent; btn.textContent = "Sending…";
+    try {
+      const r = await fetch(URL_, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session: Number(form.dataset.session), sessionName: form.dataset.sessionName, answers, website: form.elements.website.value, t: Date.now() - started }) });
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok || !res.ok) throw new Error("send");
+      form.hidden = true;
+      const done = document.getElementById("survey-done"); done.hidden = false; done.focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      status.textContent = "We couldn't send that right now. Please try again, or text Robin at 403-540-0629.";
+      status.className = "sf-status err";
+      btn.disabled = false; btn.textContent = label;
+    }
+  });
+})();
+</script>`;
 
 // ---------- pages ----------
 export function buwrPages() {
@@ -613,6 +691,40 @@ ${SHARE_SCRIPT}
     <p class="fine">General information, not financial advice.</p>
   </div>
 </section>`,
+    });
+  }
+
+  // End-of-session feedback surveys (hidden, no password). One page per session listed in content.json "surveys".
+  for (const n of S.surveys || []) {
+    const sess = S.sessions.find((x) => x.number === n);
+    if (!sess) throw new Error(`Survey for session ${n}: no such session in content.json`);
+    list.push({
+      route: `${BASE}/survey/session-${n}`,
+      title: `Session ${n} survey`,
+      exactTitle: `How was Session ${n}? | Break Up With Renting`,
+      description: `A one-minute feedback survey for Break Up With Renting Session ${n}.`,
+      noindex: true,
+      robots: "noindex, nofollow",
+      body: ({ u }) => `
+<section class="band">
+  <div class="wrap narrow survey">
+    <span class="eyebrow">Break Up With Renting · Session ${n}</span>
+    <h1>How was Session ${n}: ${sess.name}?</h1>
+    <p class="lead">Five quick questions, about a minute. Your answers help us make the next session better.</p>
+    <form class="site-form card survey-form" id="survey" data-session="${n}" data-session-name="${sess.name.replace(/"/g, "&quot;")}" novalidate>
+      <p class="fine"><span class="req" aria-hidden="true">*</span> Required</p>
+      ${SURVEY.questions.map((q, i) => surveyQuestion(q, i + 1)).join("\n      ")}
+      <div class="sf-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-orange" type="submit">Send my answers</button>
+      <p class="sf-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="card survey-done" id="survey-done" hidden tabindex="-1">
+      <h2>Thank you! We read every one.</h2>
+      <a class="btn btn-orange" href="${u(MEMBERS + "/")}">Back to your members area ${arrow}</a>
+    </div>
+  </div>
+</section>
+${SURVEY_SCRIPT}`,
     });
   }
 
