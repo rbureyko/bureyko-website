@@ -164,7 +164,8 @@ async function handleSurvey(p, env, headers) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: `Break Up With Renting <${env.ROBIN_EMAIL}>`, to: [env.ROBIN_EMAIL], ...mail }),
+    // FORM_COPY_EMAIL (a secret, so the address isn't in the public code): Sherri gets a blind copy
+    body: JSON.stringify({ from: `Break Up With Renting <${env.ROBIN_EMAIL}>`, to: [env.ROBIN_EMAIL], ...(env.FORM_COPY_EMAIL ? { bcc: [env.FORM_COPY_EMAIL] } : {}), ...mail }),
   });
   console.log(JSON.stringify({ survey: c.session, at: new Date().toISOString(), sent: res.ok, status: res.status }));
   return res.ok ? json(200, { ok: true }, headers) : json(502, { ok: false }, headers);
