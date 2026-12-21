@@ -67,6 +67,8 @@ export function loadPosts({ includeDrafts = false } = {}) {
         company: d.company || "Bureyko Mortgage Partners",
         lastReviewed: d.lastReviewed || "",
         lastVerified: d.lastVerified || "",
+        dateModified: d.dateModified || "",
+        video: d.video && d.video.id ? d.video : null,
         keywords: Array.isArray(d.keywords) ? d.keywords : [],
         related: Array.isArray(d.related) ? d.related : [],
         draft: d.draft === true,
@@ -80,10 +82,20 @@ export function loadPosts({ includeDrafts = false } = {}) {
     .sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.order - b.order);
 }
 
+// YouTube embed for posts: privacy-enhanced domain, 16:9, YouTube's default player settings (no autoplay, not muted).
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+export const youtubeEmbed = (id, title) =>
+  `<div class="video post-video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="${esc(title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
+
 // Markdown -> HTML, with the site's link rules:
 //   other websites open in a new tab; pages on this site open in the same tab (and get the right address via u()).
-export function renderPost(md, u) {
+export function renderPost(md, u, video = null) {
   let html = marked.parse(md);
+  // A line with just [[video]] in a post becomes the post's video (set by "video" in its front matter)
+  html = html.replace(/<p>\[\[video\]\]<\/p>/g, () => {
+    if (!video) throw new Error("A post uses [[video]] but has no video in its front matter.");
+    return youtubeEmbed(video.id, video.iframeTitle || video.name);
+  });
   html = html.replace(/<a href="([^"]+)"/g, (m, href) =>
     /^https?:/.test(href) ? `<a href="${href}" target="_blank" rel="noopener"` : `<a href="${u(href)}"`
   );

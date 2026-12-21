@@ -1021,12 +1021,22 @@ ${contactBand({ title: "Have a question we haven't covered?", text: "Ask us dire
         headline: p.title,
         description: p.description,
         datePublished: p.date,
-        dateModified: p.lastVerified || p.date,
+        dateModified: p.dateModified || p.lastVerified || p.date,
         image: SITE.url + "/assets/blog/" + p.slug + ".png",
         author: { "@type": "Person", name: p.author, jobTitle: p.authorTitle },
         publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: SITE.url + "/assets/bureyko-square.svg" } },
         mainEntityOfPage: canonical,
-      }),
+      }) + (p.video ? jsonLd({
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: p.video.name,
+        description: p.video.description,
+        thumbnailUrl: "https://i.ytimg.com/vi/" + p.video.id + "/maxresdefault.jpg",
+        uploadDate: p.video.uploadDate,
+        duration: p.video.duration,
+        embedUrl: "https://www.youtube-nocookie.com/embed/" + p.video.id,
+        contentUrl: "https://youtu.be/" + p.video.id,
+      }) : ""),
       body: ({ u, a }) => `
 <section class="page-hero post-hero">
   <div class="wrap narrow">
@@ -1040,7 +1050,7 @@ ${contactBand({ title: "Have a question we haven't covered?", text: "Ask us dire
 </section>
 <section class="band" style="padding-top:clamp(36px,5vw,56px)">
   <div class="wrap narrow">
-    <article class="prose">${renderPost(p.md, u)}</article>
+    <article class="prose">${renderPost(p.md, u, p.video)}</article>
     ${p.lastReviewed ? `<p class="last-reviewed">Last reviewed: ${p.lastReviewed}</p>` : ""}
   </div>
 </section>

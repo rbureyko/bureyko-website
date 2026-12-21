@@ -11,6 +11,8 @@ company: "Bureyko Mortgage Partners"
 date: "2026-12-19"
 lastReviewed: "November 28, 2026"
 lastVerified: "2026-11-28"
+dateModified: "2026-12-21"
+video: {"id": "95FVYbav34w", "iframeTitle": "FHSA and Home Buyers' Plan: How to Use Both (video)", "name": "FHSA and Home Buyers' Plan: How to Use Both for Your First Home", "description": "Sherri and Robin Bureyko explain how the FHSA and the RRSP Home Buyers' Plan work, why FHSA contributions have to be in by December 31, and how first-time buyers can use both for the same home.", "uploadDate": "2026-12-21", "duration": "PT4M15S"}
 keywords: ["FHSA Calgary", "Home Buyers' Plan", "first home savings account Alberta"]
 draft: false
 ---
@@ -18,6 +20,10 @@ draft: false
 If you're saving for your first home, there are two government programs that can make a real difference: the First Home Savings Account (FHSA) and the Home Buyers' Plan (HBP). Here's the part a lot of people don't know: you can use both for the same home.
 
 And with the end of the year coming up, there's one date worth circling on your calendar. More on that below.
+
+Prefer to watch? Sherri and Robin walk through it in under five minutes.
+
+[[video]]
 
 ## The FHSA in plain language
 
