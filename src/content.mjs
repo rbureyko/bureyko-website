@@ -51,24 +51,90 @@ export const SERVICES = [
   {
     slug: "first-time-home-buyer", icon: "buy", name: "First-time home buyers", short: "Buying your first home",
     card: "Budget, down payment and pre-approval, before you start house hunting.",
-    title: "First-Time Home Buyers in Calgary",
-    description: "A clear starting point for your first home, from preparation to possession. Talk to Sherri and Robin Bureyko.",
-    h1: "Your first home.<br><em>A clear place to start.</em>",
-    lead: "There's a lot to learn before buying your first home. We help you understand the mortgage side, organize your next steps, and move forward with a plan.",
+    title: "First-Time Home Buyer Mortgages in Calgary",
+    description: "Buying your first home in Calgary? See how much down payment you need, which programs can help, what closing costs to expect, and where to start.",
+    h1: "First-time home buyer mortgages in Calgary",
+    tagline: "Your first home. A clear place to start.",
+    intro: [
+      "You can buy your first home in Calgary with as little as 5% down on a home priced at $500,000 or less. You'll also need steady income, reasonable credit and some money set aside for closing costs.",
+      "You don't need to have it all figured out before you talk to us. Many first conversations are about what to work on next, and that's a good place to begin.",
+    ],
     extraButton: ["Get the buyer guide", "/first-time-home-buyer-guide"],
-    listTitle: "Before you start house hunting",
-    list: [
-      "Get a picture of your income, monthly commitments, and a comfortable budget.",
-      "Gather your down payment information and talk through where the funds are coming from.",
-      "Ask about mortgage features, closing costs, and the documents a lender may need.",
-      "Talk through your timeline with your mortgage professional and realtor.",
-    ],
-    approach: "We look beyond a purchase price. We review your file, explain what needs attention, and help you understand the financing questions before you make decisions.",
-    faq: [
-      ["Can I talk to you before I've found a home?", "Yes. Starting with your goals and finances helps us identify the information to gather and the questions to resolve."],
-      ["Does a pre-approval guarantee financing on a home?", "A pre-approval is a starting point. Final financing depends on the lender's review of your application, your documents, and the property you choose."],
-      ["What should I bring to the first conversation?", "Your approximate income, down payment, current debts, and purchase timeline are useful. We'll explain the specific documents needed for your situation."],
-    ],
+    // Approved copy (Sherri, Dec 29, 2026); replaces the list, approach and FAQ sections, like the self-employed page.
+    bodyMd: `## How much down payment do I need for a house in Calgary?
+
+The minimum is 5% of the first $500,000, plus 10% of any amount above that, for homes under $1.5 million. Homes at $1.5 million or more need at least 20% down.
+
+| Home price | Minimum down payment |
+| --- | --- |
+| $400,000 | $20,000 |
+| $500,000 | $25,000 |
+| $600,000 | $35,000 |
+| $700,000 | $45,000 |
+
+These are the [federal minimums](https://www.canada.ca/en/financial-consumer-agency/services/mortgages/down-payment.html). A lender may ask for more if you're self-employed or still building your credit.
+
+## What happens if I put down less than 20%?
+
+You'll usually need mortgage default insurance. It protects the lender, and it's what makes a smaller down payment possible.
+
+The cost is normally added to your mortgage. For example, with 5% down on a $500,000 home, [CMHC's 4% premium](https://cmhc-schl.gc.ca/en/finance-and-investing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/cmhc-purchase) on a $475,000 mortgage is $19,000. Your mortgage would then be $494,000.
+
+First-time buyers can also choose [a payment period of up to 30 years](https://www.cmhc-schl.gc.ca/homestart) on an insured mortgage. That lowers each payment, but you'll pay more interest over time and a slightly higher insurance premium.
+
+## Which programs can help first-time buyers in Alberta?
+
+Most of the help is federal, and you may be able to use more than one program for the same home. Each has its own rules, so check that you qualify before you count on the money.
+
+- **[First Home Savings Account (FHSA)](https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html):** save up to $8,000 a year, to a lifetime limit of $40,000. Contributions are generally tax deductible, and money used to buy a qualifying home comes out tax-free.
+- **[Home Buyers' Plan](https://www.canada.ca/home-buyers-plan):** take up to $60,000 out of your RRSP for your home, then pay it back over time. You can use it along with an FHSA.
+- **[First-time buyers' GST rebate](https://www.canada.ca/en/revenue-agency/news/newsroom/tax-tips/tax-tips-2026/first-time-buyers-can-save-more-on-new-homes-the-first-time-home-buyers-gst-hst-rebate-is-available-now.html):** up to $50,000 back on a newly built home. It covers all the GST on homes up to $1 million and part of it up to $1.5 million.
+- **[Home buyers' amount](https://www.canada.ca/en/services/benefits/housing.html?lang=en):** claim up to $10,000 on your tax return for a tax credit in the year you buy.
+
+## What closing costs should I plan for in Calgary?
+
+Plan for legal fees, a home inspection, Land Titles fees, title insurance, home insurance, and your share of property tax. Alberta has no land transfer tax, which saves buyers here a lot compared with many other provinces.
+
+Land Titles charges $50 plus $5 for every $5,000 of value, once for the home and once for the mortgage. In the $500,000 example above, that's about $1,100 in total.
+
+See our full guide to [closing costs in Calgary](/blog/closing-costs-calgary-alberta).
+
+## What credit score do I need?
+
+For a mortgage insured by CMHC, [at least one buyer needs a score of 600 or higher](https://www.cmhc-schl.gc.ca/en/homestart). Lenders can set a higher bar, and a stronger score usually gives you more choice.
+
+If your score isn't there yet, tell us early. We'll show you what is holding it back and what to work on first.
+
+## What do we look at first?
+
+Sherri works on the underwriting side, so she reads your file the way a lender will. We start with:
+
+- How steady your income is, and how long you've been earning it
+- Your monthly debt payments, especially car loans and credit cards
+- Your credit history, including anything that needs explaining
+- Where your down payment is coming from
+
+## What should I bring to the first conversation?
+
+Rough numbers are enough to start: your income, savings, debts and when you'd like to buy. When you're ready for a pre-approval, we'll usually ask for:
+
+- A recent pay stub and a letter from your employer
+- Your last two years of T4s and Notices of Assessment
+- Bank or investment statements for the last 90 days, to show your down payment
+- Photo ID
+
+## Does a pre-approval guarantee my mortgage?
+
+No. A pre-approval gives you a price range to shop in, but the lender still has to approve the final file and the home itself.
+
+A pre-approval usually takes 24 hours once we have all your documents. Until you have your keys, avoid new loans, missed payments and job changes, and call us first if something has to change.
+
+## Can I talk to someone before I find a home?
+
+Yes, and it's the best time to do it. You'll know your price range before you fall in love with a house.
+`,
+    byline: "Written by Sherri Bureyko, Mortgage Professional. Last reviewed December 29, 2026.",
+    contactText: "Tell us where you are today and when you'd like to buy. We'll tell you what to do first.",
   },
   {
     slug: "mortgage-renewal", icon: "renew", name: "Mortgage renewals", short: "Renewing",
@@ -487,7 +553,7 @@ const contactBand = ({ id = "contact", eyebrow = "Let's start here", title = "Te
 // FAQPage data from a service page's Markdown body: each question heading ("...?") and the visible answer under it,
 // word for word, as simple HTML (paragraphs, lists, links), which Google accepts in answers. Tables are left out.
 const faqFromMd = (md) =>
-  renderPost(md, (x) => x).split(/<h2[^>]*>/).slice(1).map((sec) => {
+  renderPost(md, (x) => SITE.url + x).split(/<h2[^>]*>/).slice(1).map((sec) => {
     const [q, rest] = sec.split("</h2>");
     if (!q.trim().endsWith("?")) return null;
     const a = rest.replace(/&#39;/g, "'").replace(/<div class="table-wrap">[\s\S]*?<\/div>/g, "").replace(/ target="_blank" rel="noopener"/g, "").replace(/\n+/g, "").trim();
