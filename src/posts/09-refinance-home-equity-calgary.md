@@ -65,7 +65,7 @@ Learn more on our [Refinance and Home Equity page]({{SERVICE_REFINANCE_URL}}), o
 ## Keep reading
 
 - [Your Mortgage Renewal Letter Arrived. Here's What to Do Before You Sign.](/blog/mortgage-renewal-calgary)
-- [The Mortgage Stress Test, Explained in Plain Language](/blog/mortgage-stress-test-explained)
+- [The Mortgage Stress Test, Explained With a Calgary Example](/blog/mortgage-stress-test-explained)
 - [Fixed or Variable? How to Choose the Mortgage That Fits You](/blog/fixed-vs-variable-mortgage-calgary)
 
 *This article is for general information only and isn't financial advice. Talk to a licensed mortgage professional about your situation.*

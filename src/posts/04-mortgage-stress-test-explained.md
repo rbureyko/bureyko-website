@@ -1,7 +1,7 @@
 ---
-title: "The Mortgage Stress Test, Explained in Plain Language"
-seoTitle: "The Mortgage Stress Test Explained: A Plain-Language Guide for Calgary Buyers"
-description: "What is the mortgage stress test, who has to pass it, and how does it affect what you can borrow? A simple explanation for Calgary and Alberta buyers."
+title: "The Mortgage Stress Test, Explained With a Calgary Example"
+seoTitle: "Mortgage Stress Test Rules, With a Calgary Example"
+description: "See what the mortgage stress test does to a $100,000 household income in Calgary, who has to pass it, what happens at renewal, and what helps if you fall short."
 slug: "mortgage-stress-test-explained"
 order: 4
 hub: "first-time-buyers"
@@ -10,69 +10,91 @@ author: "Sherri Bureyko"
 authorTitle: "Mortgage Professional"
 company: "Bureyko Mortgage Partners"
 date: "{{LAUNCH_DATE}}"
-lastReviewed: "October 2026"
+lastReviewed: "December 2026"
+dateModified: "2026-12-29"
+fitTables: true
 keywords: ["mortgage stress test Calgary", "stress test Alberta", "qualifying rate"]
 related: ["first-time-home-buyer-calgary-guide", "mortgage-renewal-calgary", "down-payment-mortgage-insurance-calgary"]
 ---
 
-If you've started looking into mortgages, you've probably heard about "the stress test." It sounds a bit intimidating, doesn't it? Don't worry. It's simpler than it sounds, and once you understand it, you'll know exactly why your numbers look the way they do.
+The mortgage stress test checks whether you could still afford your payments at a higher interest rate. Lenders test you at your mortgage rate plus 2%, or at 5.25%, whichever is higher.
 
-## What is the stress test?
+You don't pay that higher rate. It only affects how much you can borrow, and for many buyers the difference is bigger than they expect.
 
-The stress test is a check lenders use to make sure you could still afford your mortgage if interest rates went up.
+## What does the stress test look like for a Calgary buyer?
 
-Instead of qualifying you at the rate you'll actually pay, the lender qualifies you at a higher rate. If your budget still works at that higher rate, you pass.
+Here is a made-up example. A household earns $100,000 a year and has no other debts. Property tax is $400 a month and heat is $125. The mortgage rate is 4.5%, paid over 25 years.
 
-## How the qualifying rate is set
+| How the mortgage is worked out | Largest mortgage, roughly |
+| --- | --- |
+| At the real rate of 4.5%, with no stress test | $492,000 |
+| At the stress test rate of 6.5% | $407,000 |
 
-The qualifying rate works the same way whether your mortgage is insured (less than 20% down) or uninsured (20% or more down). You're tested at whichever is higher:
+The stress test lowers what this household can borrow by about $85,000. Their actual payments would still be based on 4.5%.
 
-- your mortgage rate plus 2%, or
-- 5.25%
+This example allows 39% of income for housing costs, which is the most CMHC allows on mortgages it insures. The amounts include any insurance premium. It's an illustration and not a rate offer. Your lender may use different limits.
 
-Here's a quick example, for illustration only. If you were offered a rate of 4.5%, you'd be tested at 6.5%. If you were offered 3%, you'd be tested at 5.25%, since that's the higher of the two.
+## How is the stress test rate worked out?
 
-If you're putting down less than 20%, there are a few extra steps on top of the stress test. Your mortgage also needs default insurance, and the mortgage insurer has its own approval requirements. But the qualifying rate itself is the same.
+Add 2% to the rate you've been offered. If the answer is below 5.25%, the lender uses 5.25% instead.
 
-One important thing: **you don't actually pay the higher rate.** Your payments are based on your real mortgage rate. The stress test rate is only used to check whether you qualify.
+| Your mortgage rate | Rate you're tested at |
+| --- | --- |
+| 3% | 5.25% |
+| 4% | 6% |
+| 4.5% | 6.5% |
+| 5% | 7% |
 
-## Who has to pass it?
+The same formula applies whether you put down less than 20% or more. The [Office of the Superintendent of Financial Institutions](https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages) sets it for uninsured mortgages, and the [Department of Finance](https://www.canada.ca/en/department-finance/news/2023/12/statement-by-the-deputy-prime-minister-and-minister-of-finance-on-the-canadian-housing-market.html) sets it for insured ones.
 
-The federal rule applies to federally regulated lenders, like the big banks. Lenders that aren't federally regulated, such as Alberta credit unions, aren't directly covered by it, though many use a similar test.
+## Who has to pass the stress test?
 
-## How it affects what you can borrow
+Almost everyone buying a home or refinancing with a bank does. It applies to insured mortgages, and to uninsured mortgages from federally regulated lenders such as the big banks.
 
-Because you're qualified at a higher rate, the stress test usually lowers the maximum amount a lender will approve. That can be frustrating, especially when you know you can handle the real payments.
+Alberta credit unions are regulated by the province, so the federal rule for uninsured mortgages doesn't cover them directly. Many use a similar test, so don't count on skipping it.
 
-But there's a silver lining. It builds in some breathing room, so if rates rise or money gets tighter, you're less likely to feel squeezed.
+## Do I have to pass the stress test again at renewal?
 
-## Do you have to pass it again at renewal?
+Not if you stay with your lender and simply renew. In most cases you won't need to if you switch lenders at renewal either, as long as you don't add to the mortgage or stretch out the payment period.
 
-Good news here.
+If you want to borrow more or refinance, expect to be tested again.
 
-If you renew with your current lender, you generally won't be stress tested again. And since November 21, 2024, if you have an uninsured mortgage and switch to a new federally regulated lender at renewal, you're not expected to pass the stress test again either. That applies as long as you're not borrowing more or stretching out your amortization.
+## How do I know if I'll pass?
 
-Insured mortgage holders can also switch lenders at renewal without re-qualifying under the stress test.
+Lenders compare your monthly costs with your income before tax. CMHC uses two limits for the mortgages it insures:
 
-## Ways to make the numbers work
+- **Housing costs:** up to 39% of your income for the mortgage, property tax, heat and half of any condo fees
+- **Housing costs plus other debts:** up to 44% of your income, once you add car loans, credit cards and other payments
 
-If the stress test is limiting your budget, a few things may help:
+The mortgage payment in both is worked out at the stress test rate. That's why a budget that feels comfortable to you can still come up short with a lender.
 
-- **A larger down payment** means a smaller mortgage to qualify for.
-- **Paying down other debts**, like a car loan or credit card, frees up room in your budget.
-- **A longer amortization**, where you qualify, can lower your payments. First-time buyers and buyers of new builds can choose up to 30 years on an insured mortgage.
-- **Adding a co-borrower** with steady income can strengthen your application.
+## What helps most if I don't pass?
 
-Every situation is different, and each of these comes with trade-offs. That's where a conversation helps.
+Start with your debts, because a monthly payment can cost you more borrowing room than you'd think. Here is the same Calgary household with one change at a time:
 
-## Let's look at your numbers together
+| What changes | Largest mortgage, roughly |
+| --- | --- |
+| Starting point | $407,000 |
+| They have a $600 a month car payment | $379,000 |
+| They use a 30-year payment period | $435,000 |
 
-The stress test can feel like a wall, but often it's more of a puzzle. If you'd like to see how it applies to you, [reach out]({{CONTACT_URL}}) anytime. We're happy to walk through it with you, no pressure.
+You have other options too:
+
+- Pay down or pay off a loan before you apply
+- Add a co-borrower whose income can be counted
+- Save a larger down payment, so you need a smaller mortgage
+- Look at a lower price range now, and move up later
+
+A 30-year payment period isn't open to everyone, and you'll pay more interest over time. First-time buyers can ask for it on an insured mortgage.
+
+## Want to see your own numbers?
+
+[Send us your income, monthly debts and down payment]({{CONTACT_URL}}), and we'll show you what the stress test does to your price range. If you fall short, we'll tell you what would change it.
 
 ## Keep reading
 
-- [Buying Your First Home in Calgary: A Step-by-Step Guide](/blog/first-time-home-buyer-calgary-guide)
-- [Your Mortgage Renewal Letter Arrived. Here's What to Do Before You Sign.](/blog/mortgage-renewal-calgary)
+- [First-time home buyer mortgages in Calgary](/first-time-home-buyer)
 - [How Much Down Payment Do You Need? Down Payment and Mortgage Insurance, Explained](/blog/down-payment-mortgage-insurance-calgary)
+- [Your Mortgage Renewal Letter Arrived. Here's What to Do Before You Sign.](/blog/mortgage-renewal-calgary)
 
 *This article is for general information only and isn't financial advice. Mortgage rules can change, so talk to a licensed mortgage professional about your situation.*

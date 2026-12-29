@@ -76,7 +76,7 @@ If you're wondering how much you'll need for the home you have in mind, [reach o
 ## Keep reading
 
 - [Buying Your First Home in Calgary: A Step-by-Step Guide](/blog/first-time-home-buyer-calgary-guide)
-- [The Mortgage Stress Test, Explained in Plain Language](/blog/mortgage-stress-test-explained)
+- [The Mortgage Stress Test, Explained With a Calgary Example](/blog/mortgage-stress-test-explained)
 - [Closing Costs in Calgary: What to Budget for Beyond Your Down Payment](/blog/closing-costs-calgary-alberta)
 
 *This article is for general information only and isn't financial or tax advice. Mortgage rules and insurance premiums can change, so talk to a licensed mortgage professional about your situation.*

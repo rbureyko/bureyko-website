@@ -115,7 +115,7 @@ There's no rush. If you're just starting to think about buying, grab our free [F
 
 ## Keep reading
 
-- [The Mortgage Stress Test, Explained in Plain Language](/blog/mortgage-stress-test-explained)
+- [The Mortgage Stress Test, Explained With a Calgary Example](/blog/mortgage-stress-test-explained)
 - [How Much Down Payment Do You Need? Down Payment and Mortgage Insurance, Explained](/blog/down-payment-mortgage-insurance-calgary)
 - [Closing Costs in Calgary: What to Budget for Beyond Your Down Payment](/blog/closing-costs-calgary-alberta)
 - [How Your Credit Score Affects Your Mortgage (and What You Can Do About It)](/blog/credit-score-mortgage-alberta)

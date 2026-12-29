@@ -68,6 +68,7 @@ export function loadPosts({ includeDrafts = false } = {}) {
         lastReviewed: d.lastReviewed || "",
         lastVerified: d.lastVerified || "",
         dateModified: d.dateModified || "",
+        fitTables: d.fitTables === true,
         video: d.video && d.video.id ? d.video : null,
         keywords: Array.isArray(d.keywords) ? d.keywords : [],
         related: Array.isArray(d.related) ? d.related : [],

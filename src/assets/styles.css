@@ -600,3 +600,5 @@ a.card:hover{background:var(--mist)}
 .hero-intro{display:grid;gap:14px}
 .service-body .prose > h2:first-child{margin-top:0}
 .service-body .prose table{min-width:0}
+/* Posts with short two-column tables (fitTables: true): fit the phone screen instead of scrolling sideways */
+.prose.fit-tables table{min-width:0}

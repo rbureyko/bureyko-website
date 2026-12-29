@@ -71,7 +71,7 @@ Our free [Mortgage Renewal Checkup]({{RENEWAL_CHECKUP_URL}}) is a quick, easy wa
 
 ## Keep reading
 
-- [The Mortgage Stress Test, Explained in Plain Language](/blog/mortgage-stress-test-explained)
+- [The Mortgage Stress Test, Explained With a Calgary Example](/blog/mortgage-stress-test-explained)
 - [Fixed or Variable? How to Choose the Mortgage That Fits You](/blog/fixed-vs-variable-mortgage-calgary)
 - [Refinancing and Using Your Home Equity: When It Makes Sense (and When It Doesn't)](/blog/refinance-home-equity-calgary)
 

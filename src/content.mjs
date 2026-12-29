@@ -1144,7 +1144,7 @@ ${contactBand({ title: "Have a question we haven't covered?", text: "Ask us dire
 </section>
 <section class="band" style="padding-top:clamp(36px,5vw,56px)">
   <div class="wrap narrow">
-    <article class="prose">${renderPost(p.md, u, p.video)}</article>
+    <article class="prose${p.fitTables ? " fit-tables" : ""}">${renderPost(p.md, u, p.video)}</article>
     ${p.lastReviewed ? `<p class="last-reviewed">Last reviewed: ${p.lastReviewed}</p>` : ""}
   </div>
 </section>
