@@ -117,9 +117,86 @@ export const SERVICES = [
     slug: "self-employed-mortgages", icon: "self", name: "Self-employed mortgages", short: "Self-employed",
     card: "Business income rarely fits on one pay stub. We know how lenders read it.",
     title: "Self-Employed Mortgages in Calgary",
-    description: "A thoughtful review of your business income and financing needs. Talk to Sherri and Robin Bureyko.",
-    h1: "Your income has a story.<br><em>We look closely.</em>",
-    lead: "Business income doesn't always fit neatly on one pay stub. We help you organize the details and find a lender approach suited to your situation.",
+    description: "Self-employed in Calgary? See how lenders look at business income, which documents to gather, and what can help if your tax return looks low.",
+    h1: "Self-employed mortgages in Calgary",
+    tagline: "Your income has a story. We look closely.",
+    intro: [
+      "Yes, you can get a mortgage when you're self-employed. Lenders usually want to see about two years in business, your tax documents, and a clear picture of what the business earns.",
+      "The hard part is often your tax return. Good write-offs lower your taxes, and they also lower the income a lender sees first. We help you show the full picture before your file goes to a lender.",
+    ],
+    // Approved copy (Sherri, Dec 29, 2026). When a service has bodyMd, it replaces the list, approach and FAQ sections,
+    // and the FAQPage data comes from its question headings.
+    bodyMd: `## How do lenders work out self-employed income?
+
+Most lenders start with the income on your tax documents, often from the last two years. How it's reviewed from there depends on how your business is set up.
+
+**Sole proprietors and partnerships.** Some lenders can adjust your income to reflect certain write-offs. For mortgages it insures, [CMHC allows](https://www.cmhc-schl.gc.ca/en/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/cmhc-self-employed) income to be increased by 15%, or eligible deductions to be added back.
+
+**Incorporated owners.** Lenders look at what you pay yourself in salary or dividends. They may also ask for the company's financial statements.
+
+## What does that look like with real numbers?
+
+Here is a made-up example. A Calgary contractor who is a sole proprietor reports $70,000 after expenses.
+
+| How income is reviewed | Income considered |
+| --- | --- |
+| Tax return only | $70,000 |
+| Increased by 15% | $80,500 |
+| Adding back $6,000 in capital cost allowance and $5,000 in home office costs | $81,000 |
+
+It's the same business and the same tax return. This is an illustration only. Each lender decides which method it uses and which deductions count.
+
+## What documents do I need?
+
+Start with the documents that show what you earn and how long you've been in business. You don't need everything ready before you call us.
+
+- Your last two years of Notices of Assessment and full T1 General tax returns
+- Your statement of business income (form T2125), if you're a sole proprietor or partner
+- Company financial statements and articles of incorporation, if you're incorporated
+- Your business licence or GST returns, to show how long you've been operating
+- Recent business bank statements
+- Proof of your down payment and a list of your debts
+- Proof that your income taxes are paid
+
+## Can I get a mortgage with less than two years in business?
+
+Sometimes, yes. You'll have fewer options, and the rest of your file needs to be stronger.
+
+CMHC lists things that can help, including savings set aside, predictable earnings, related training, a good credit history, or buying a business that was already established. If you did the same work as an employee before going out on your own, tell us, because that history can matter.
+
+## What if my tax return doesn't show what I really earn?
+
+There may still be options. Some programs look at whether your stated income is reasonable for your type of business, instead of relying only on your tax return.
+
+One example is [Canada Guaranty's Low Doc Advantage](https://www.canadaguaranty.ca/low-doc-advantage/). It asks for at least two years of self-employment, a minimum 10% down payment, strong credit and no income tax owing. The income you state still has to be true and make sense for your business.
+
+## Do I need a bigger down payment if I'm self-employed?
+
+Not always. If your tax documents support the income you need, the usual minimum down payment rules can apply. If you use a program with less income paperwork, expect to need more, often 10% or higher.
+
+## What we check first
+
+Sherri works on the underwriting side, so she reads your file the way a lender will. Before anything is sent, we look at:
+
+- Whether your income went up, down or stayed level over the last two years, and why
+- Whether you owe any income tax
+- Which write-offs a lender might add back
+- Whether your business and personal money are easy to tell apart
+
+Robin spent close to 15 years at the Canada Revenue Agency, so tax paperwork is familiar ground for him.
+
+## How long does it take?
+
+Self-employed files can take longer because there is more to review. Once we have your documents, our first review usually takes 2 to 3 business days. The lender's answer usually takes another 5 to 7 business days after that.
+
+If you plan to buy in the next year, talk to us before you file your next tax return. We can explain how the income you report may affect your mortgage, and your accountant can advise you on the tax side.
+
+## What does it cost to work with you?
+
+On most standard mortgages, the lender pays us, so there's no fee to you. Some alternative or private mortgages do have fees. If yours does, we'll tell you the amount in writing before you decide.
+`,
+    byline: "Written by Sherri Bureyko, Mortgage Professional. Last reviewed December 29, 2026.",
+    contactText: "Tell us how your business is set up and what you're hoping to do. We'll tell you what we'd gather first.",
     listTitle: "Details that help shape the plan",
     list: [
       "Your business structure and how long it has been operating.",
@@ -407,18 +484,28 @@ const contactBand = ({ id = "contact", eyebrow = "Let's start here", title = "Te
   </div>
 </section>`;
 
+// FAQPage data from a service page's Markdown body: each question heading ("...?") and the visible answer under it,
+// word for word, as simple HTML (paragraphs, lists, links), which Google accepts in answers. Tables are left out.
+const faqFromMd = (md) =>
+  renderPost(md, (x) => x).split(/<h2[^>]*>/).slice(1).map((sec) => {
+    const [q, rest] = sec.split("</h2>");
+    if (!q.trim().endsWith("?")) return null;
+    const a = rest.replace(/&#39;/g, "'").replace(/<div class="table-wrap">[\s\S]*?<\/div>/g, "").replace(/ target="_blank" rel="noopener"/g, "").replace(/\n+/g, "").trim();
+    return [q.replace(/&#39;/g, "'").trim(), a];
+  }).filter(Boolean);
+
 const crumbs = (u, items) =>
   `<nav class="crumbs" aria-label="Breadcrumb"><a href="${u("/")}">Home</a>${items
     .map(([label, href]) => `<span aria-hidden="true">/</span>${href ? `<a href="${u(href)}">${label}</a>` : `<span aria-current="page">${label}</span>`}`)
     .join("")}</nav>`;
 
-const pageHero = (u, { trail, eyebrow, h1, lead, actions = "", art = "" }) => `<section class="page-hero">
+const pageHero = (u, { trail, eyebrow, h1, tagline, lead, intro, actions = "", art = "" }) => `<section class="page-hero">
   <div class="wrap">
     <div class="stack">
       ${crumbs(u, trail)}
       ${eyebrow ? `<span class="eyebrow">${eyebrow}</span>` : ""}
       <h1>${h1}</h1>
-      ${lead ? `<p class="lead">${lead}</p>` : ""}
+      ${tagline ? `<p class="hero-tagline">${tagline}</p>\n      ` : ""}${lead ? `<p class="lead">${lead}</p>` : ""}${intro ? `<div class="hero-intro">${intro.map((t) => `<p class="lead">${t}</p>`).join("")}</div>` : ""}
       ${actions}
     </div>
     ${art ? `<div class="art">${art}</div>` : ""}
@@ -705,20 +792,27 @@ ${contactBand({ title: "Not sure where to start?", text: "Tell us what you're th
       jsonld: jsonLd({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: s.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+        mainEntity: (s.bodyMd ? faqFromMd(s.bodyMd) : s.faq).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
       }),
       body: ({ u, a }) => `
 ${pageHero(u, {
   trail: [["Mortgage services", "/mortgage-services"], [s.name]],
   eyebrow: s.name,
   h1: s.h1,
+  tagline: s.tagline,
   lead: s.lead,
+  intro: s.intro,
   actions: `<div class="actions"><a class="btn btn-orange" href="${u("/contact")}">Talk to us ${arrow}</a>${
     s.extraButton ? `<a class="btn btn-line" href="${u(s.extraButton[1])}">${s.extraButton[0]}</a>` : `<a class="btn btn-line" href="${SITE.applyUrl}" ${ext}>Apply online</a>`
   }</div>`,
   art: `<svg viewBox="0 0 40 40" fill="none" stroke="#306AB4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[s.icon].replace(/stroke="#F1A34B"/g, 'stroke="#F1A34B" stroke-width="1.6"')}</svg>`,
 })}
-<section class="band">
+${s.bodyMd ? `<section class="band service-body" style="padding-top:clamp(36px,5vw,56px)">
+  <div class="wrap narrow">
+    <div class="prose">${renderPost(s.bodyMd, u)}</div>
+    ${s.byline ? `<p class="last-reviewed">${s.byline}</p>` : ""}
+  </div>
+</section>` : `<section class="band">
   <div class="wrap split">
     <div class="stack">
       <h2>${s.listTitle}</h2>
@@ -735,7 +829,7 @@ ${pageHero(u, {
     <h2 style="margin-bottom:24px">Questions you may be asking</h2>
     <div class="faq">${s.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
   </div>
-</section>
+</section>`}
 ${s.slug === "first-time-home-buyer" ? buwrCallout(u) : ""}
 ${readingSection(s.slug, posts, u, a, fmtDate)}
 <section class="band-tight">
@@ -746,7 +840,7 @@ ${readingSection(s.slug, posts, u, a, fmtDate)}
       .join("")}</div>
   </div>
 </section>
-${contactBand({ title: "Let's look at your situation.", text: "Every file has its own details. A conversation helps identify the information and options worth reviewing." })}`,
+${contactBand({ title: "Let's look at your situation.", text: s.contactText || "Every file has its own details. A conversation helps identify the information and options worth reviewing." })}`,
     });
   }
 
