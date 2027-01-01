@@ -217,7 +217,7 @@
           "<strong>Then go after the debt with the highest interest rate.</strong> Usually that's your credit cards.",
           "<strong>Through it all,</strong> make the minimum payment on everything else, always on time."
         ],
-        "note": "Bring your questions to our first live Q&amp;A: <strong>{qa1}</strong>, on Zoom or in person.",
+        "note": "Bring your questions to our first live Q&amp;A: <strong>{qa1}</strong>, on Zoom.",
         "buttonLabel": "Open the Debt Payoff Planner"
       }
     }
@@ -247,7 +247,9 @@
       "date": "2027-02-17",
       "time": "19:00",
       "endTime": "19:30",
-      "zoomSecret": "ZOOM_SESSION_1"
+      "zoomSecret": "ZOOM_SESSION_1",
+      "zoomOnly": true,
+      "note": "The Q&A is recorded. The recording goes on this members page only. Keep your camera off if you'd rather not be seen."
     },
     {
       "session": 2,

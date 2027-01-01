@@ -537,7 +537,8 @@ ${SHARE_SCRIPT}`,
       const g = S.graduation;
       const s1 = S.sessions[0];
       const zoomBtn = zoomFor(q) ? `<a class="btn btn-orange" href="${zoomFor(q)}" ${ext}>Join on Zoom ↗</a>` : `<span class="btn btn-line is-disabled" aria-disabled="true">Zoom link coming soon</span>`;
-      const venue = `Prefer in person? Office Hours with Robin: ${S.officeHoursVenue ? S.officeHoursVenue : "venue coming soon"}.`;
+      // A Zoom-only Q&A (zoomOnly in content.json) shows no in-person line; a Q&A's own note (e.g. about the recording) shows under it
+      const venue = q && q.zoomOnly ? "" : `Prefer in person? Office Hours with Robin: ${S.officeHoursVenue ? S.officeHoursVenue : "venue coming soon"}.`;
       return `
 <section class="band-tight buwr-members-top">
   <div class="wrap">
@@ -565,7 +566,7 @@ ${SHARE_SCRIPT}`,
         <h2>${q.label}</h2>
         <p class="when">${eventWhen(q)}</p>
         <div class="actions">${zoomBtn}${icsLink(q)}</div>
-        <p class="fine">${venue}</p>
+        ${venue ? `<p class="fine">${venue}</p>` : ""}${q.note ? `<p class="fine">${q.note}</p>` : ""}
       </div>` : ""}
       <div class="qa-card qa-grad">
         <span class="eyebrow">Graduation${g.eyebrow ? " · " + g.eyebrow : ""}</span>
